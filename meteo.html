@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Meteo</title>
+    <link rel="icon" type="image/png" href="./assets/icon.png">
+    <script type="importmap">{"imports": {"axios": "https://cdn.jsdelivr.net/npm/axios@1.7.9/+esm"}}</script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="icon" type="image/png" href="./assets/icon.png">
+    <script type="importmap">{"imports": {"axios": "https://cdn.jsdelivr.net/npm/axios@1.7.9/+esm"}}</script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="module" src="./js/main.js"></script>
+</head>
+    <section id="meteo" class="m-6 p-4 bg-white rounded shadow">
+            <section class="mb-4">
+                <h3 class="text-xl font-bold mb-2">Météo de la pépinière</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm text-gray-500">Choisissez une ville proposée ou saisissez-en une autre.</span>
+                    <label>
+                        <input type="text" placeholder="Ville" class="border border-gray-300 rounded p-2">
+                    </label>
+                    <button class="bg-green-700 text-white rounded px-4 py-2">Afficher</button>
+                </div>
+            </section>
+            <section>
+                <h4 class="font-bold">Berkane, Oriental, Maroc</h4>
+                <span class="text-sm text-gray-500">Partiellement nuageux</span>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Température</span>
+                        <span class="font-bold">14.2 °C</span>
+                    </div>
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Vent</span>
+                        <span class="font-bold">1.6 km/h</span>
+                    </div>
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Précipitations</span>
+                        <span class="font-bold">0 mm</span>
+                    </div>
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Risque de pluie</span>
+                        <span class="font-bold">3 %</span>
+                    </div>
+                </div>
+            </section>
+        </section>
+</body>
+</html>

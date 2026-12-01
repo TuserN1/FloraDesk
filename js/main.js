@@ -3,9 +3,12 @@ const plants =plants_data.plants
 
 
 function plants_creation(plants){
+
     const plants_erea=document.querySelector('#plants_erea')
+    const stock_contity=document.querySelector('#stock_contity')
+    stock_contity.textContent=plants.length
+    
     plants.forEach(element => {
-        console.log(element);
         const plant_holder=document.createElement('div')
         const plant_buttons=document.createElement('div')
         const edit_button=document.createElement('button')
@@ -27,7 +30,9 @@ function plants_creation(plants){
         plant_name.classList.add('font-bold')
 
         edit_button.textContent='Modifier'
+        edit_button.id="plant_edit"
         delete_button.textContent='Supprimer'
+        delete_button.id="plant_delete"
         plant_image.src=element.image
         plant_image.alt=element.name
         plant_name.textContent=element.name
