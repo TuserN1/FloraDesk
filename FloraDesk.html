@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="icon" type="image/png" href="./assets/icon.png">
+    <script type="importmap">{"imports": {"axios": "https://cdn.jsdelivr.net/npm/axios@1.7.9/+esm"}}</script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="module" src="./js/main.js"></script>
+</head>
+<body class="bg-gray-100">
+    <header class="flex flex-col md:flex-row justify-between items-center gap-2 p-4 bg-green-800 text-white">
+        <div id="page_logo" class="text-xl font-bold">🌿 FloraDesk</div>
+        <nav>
+            <ul class="flex gap-4">
+                <li><a href="#tableau_de_bord">Tableau de bord</a></li>
+                <li><a href="#meteo">Météo</a></li>
+                <li><a href="#inventaire">Inventaire</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-4">
+        <section id="tableau_de_bord" class="mb-6">
+            <h3 class="text-xl font-bold mb-2">Tableau de bord</h3>
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="flex flex-col p-4 bg-white rounded shadow">
+                    <span>Références en stock</span>
+                    <span class="text-2xl font-bold">12</span>
+                </div>
+                <div class="flex flex-col p-4 bg-white rounded shadow">
+                    <span>Unités en stock</span>
+                    <span class="text-2xl font-bold">168</span>
+                </div>
+                <div class="flex flex-col p-4 bg-white rounded shadow">
+                    <span>Valeur de l'inventaire</span>
+                    <span class="text-2xl font-bold">15 425 DH</span>
+                </div>
+                <div class="flex flex-col p-4 bg-white rounded shadow">
+                    <span>En stock critique (≤ 5)</span>
+                    <span class="text-2xl font-bold text-red-600">4</span>
+                </div>
+            </section>
+        </section>
+
+        <section id="meteo" class="mb-6 p-4 bg-white rounded shadow">
+            <section class="mb-4">
+                <h3 class="text-xl font-bold mb-2">Météo de la pépinière</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                    <label>
+                        <input type="text" placeholder="Ville" class="border border-gray-300 rounded p-2">
+                    </label>
+                    <button class="bg-green-700 text-white rounded px-4 py-2">Afficher</button>
+                    <span class="text-sm text-gray-500">Choisissez une ville proposée ou saisissez-en une autre.</span>
+                </div>
+            </section>
+            <section>
+                <h4 class="font-bold">Berkane, Oriental, Maroc</h4>
+                <span class="text-sm text-gray-500">Partiellement nuageux</span>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Température</span>
+                        <span class="font-bold">14.2 °C</span>
+                    </div>
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Vent</span>
+                        <span class="font-bold">1.6 km/h</span>
+                    </div>
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Précipitations</span>
+                        <span class="font-bold">0 mm</span>
+                    </div>
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Risque de pluie</span>
+                        <span class="font-bold">3 %</span>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section id="inventaire">
+            <h3 class="text-xl font-bold mb-2">Inventaire</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <label class="flex flex-col">Rechercher
+                    <input type="text" class="bg-white border border-gray-300 rounded p-2">
+                </label>
+                <label class="flex flex-col">Catégorie
+                    <select name="categorie" id="categorie" class="bg-white border border-gray-300 rounded p-2">
+                        <option>Toutes les catégories</option>
+                    </select>
+                </label>
+                <label class="flex flex-col">Trier par
+                    <select name="tri" id="tri" class="bg-white border border-gray-300 rounded p-2">
+                        <option>Prix décroissant</option>
+                    </select>
+                </label>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
