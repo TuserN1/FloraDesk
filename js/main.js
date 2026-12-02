@@ -171,7 +171,7 @@ add_modif_form.addEventListener('submit', (event) => {
     } else {
         const id_to_modify=document.querySelector('#hidden_id').value
         const plant_index=plants.findIndex((element)=>{
-        if (element.id==) {
+        if (element.id==id_to_modify) {
             return element
             
         }
@@ -282,10 +282,10 @@ function deletePlant(plantID) {
 
 
 
-
+const filter_input_category=document.querySelector('#categorie')
+const filter_input_search=document.querySelector('#search_input')
 function Filltering_plants(filterByCategory,filterBySearch){
+    const fillteredPlants =
 
 
-
-    
 }
