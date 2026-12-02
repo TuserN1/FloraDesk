@@ -1,20 +1,18 @@
 import * as data_loader from "./data.js";
 const plants = JSON.parse(localStorage.getItem('plants'))
-function plants_storage_handeler(plants_change) {
-    localStorage.setItem('plants', JSON.stringify(plants_change))
-    plants_creation()
 
-}
-function plants_creation(plants_data = plants) {
+export function plants_creation(plants_data = plants) {
     data_loader.loading_plants()
 
     const plants_erea = document.querySelector('#plants_erea')
+    plants_erea.textContent=""
     const stock_contity = document.querySelector('#stock_contity')
     const totale_holder = document.querySelector('#money')
     stock_contity.textContent = plants_data.length
     let total_value = 0;
     plants_data.forEach(element => {
-        total_value += element.price;
+
+        total_value += Number(element.price);
         const plant_holder = document.createElement('div')
         const plant_buttons = document.createElement('div')
         const edit_button = document.createElement('button')
@@ -60,19 +58,22 @@ function plants_creation(plants_data = plants) {
         plant_buttons.append(edit_button, delete_button)
         plant_content.append(plant_name, plant_science, plant_catégory, plant_contity, plant_price)
 
-        plants_erea.addEventListener('click', (event) => {
-            const clicked_btn = event.target.closest('button')
-            if (clicked_btn.value == "edit") {
-                const wizard = document.querySelector('#wizard')
-                wizard.classList.toggle('hidden')
-                const id = clicked_btn.dataset.id
-                const plant = plants_data.find((e)=>{e.id=id})
-                    plant_modify(id,plant)
-            }
-
-        })
 
     });
+    plants_erea.addEventListener('click', (event) => {
+        const clicked_btn = event.target.closest('button')
+        if (clicked_btn.value == "edit") {
+            const wizard = document.querySelector('#wizard')
+            wizard.classList.toggle('hidden')
+            const id = clicked_btn.dataset.id
+            const plant = plants_data.find((e) => { return e.id == id })
+            plant_modify(id, plant)
+        } else {
+            const plantID = clicked_btn.dataset.id
+            deletePlant(plantID)
+        }
+
+    })
     form_choices()
     totale_holder.textContent = `${total_value}DH`
 }
@@ -81,13 +82,16 @@ plants_creation()
 
 
 
-
+const form_modif_btn = document.querySelector('#modif')
+const form_save_btn = document.querySelector("#add")
 const add_modif_form = document.querySelector('#add_modif_form')
 const add_btn = document.querySelector('#new_plant')
 const cancle_btn = document.querySelector('.out')
 add_btn.addEventListener('click', () => {
     const wizard = document.querySelector('#wizard')
     wizard.classList.toggle('hidden')
+    form_modif_btn.classList.add('hidden')
+    form_save_btn.classList.remove('hidden')
 
 })
 
@@ -165,6 +169,16 @@ add_modif_form.addEventListener('submit', (event) => {
 
 
     } else {
+        const id_to_modify=document.querySelector('#hidden_id').value
+        const plant_index=plants.findIndex((element)=>{
+        if (element.id==) {
+            return element
+            
+        }
+
+
+    })
+        
 
 
     }
@@ -194,7 +208,7 @@ function add_plants(form_data) {
     });
     plants.push(add_plant)
 
-    plants_storage_handeler(plants)
+    data_loader.plants_storage_handeler(plants)
 
 
 
@@ -203,7 +217,39 @@ function add_plants(form_data) {
 
 
 
-function plant_modify() {
+function plant_modify(plantID, plant_object) {
+
+    console.log(plantID, plant_object);
+    const form_modif_btn = document.querySelector('#modif')
+    const form_save_btn = document.querySelector("#add")
+    form_save_btn.classList.add('hidden')
+    form_modif_btn.classList.remove('hidden')
+    
+    document.querySelector('#hidden_id').value=plant_object.id
+    document.querySelector('#Commun').value=plant_object.name
+    document.querySelector('#scientific_add').value=plant_object.scientificName
+    document.querySelector('#categorie_add').value=plant_object.category
+    document.querySelector('#wateringe_add').value=plant_object.watering
+    document.querySelector('#exposition_add').value=plant_object.exposition
+    document.querySelector('#Quantity').value=plant_object.quantity
+    document.querySelector('#price').value=plant_object.price
+    document.querySelector('#img_url').value=plant_object.image
+    
+    
+   
+    
+
+
+
+
+}
+
+
+
+
+
+function Filltering_plants(filterByCategory,filterBySearch){
+
 
 
 
