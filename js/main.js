@@ -5,7 +5,7 @@ export function plants_creation(plants_data = plants) {
     data_loader.loading_plants()
 
     const plants_erea = document.querySelector('#plants_erea')
-    plants_erea.textContent=""
+    plants_erea.textContent = ""
     const stock_contity = document.querySelector('#stock_contity')
     const totale_holder = document.querySelector('#money')
     stock_contity.textContent = plants_data.length
@@ -67,7 +67,23 @@ export function plants_creation(plants_data = plants) {
             wizard.classList.toggle('hidden')
             const id = clicked_btn.dataset.id
             const plant = plants_data.find((e) => { return e.id == id })
-            plant_modify(id, plant)
+
+
+            const form_modif_btn = document.querySelector('#modif')
+            const form_save_btn = document.querySelector("#add")
+            form_save_btn.classList.add('hidden')
+            form_modif_btn.classList.remove('hidden')
+
+            document.querySelector('#hidden_id').value = plant.id
+            document.querySelector('#Commun').value = plant.name
+            document.querySelector('#scientific_add').value = plant.scientificName
+            document.querySelector('#categorie_add').value = plant.category
+            document.querySelector('#wateringe_add').value = plant.watering
+            document.querySelector('#exposition_add').value = plant.exposition
+            document.querySelector('#Quantity').value = plant.quantity
+            document.querySelector('#price').value = plant.price
+            document.querySelector('#img_url').value = plant.image
+
         } else {
             const plantID = clicked_btn.dataset.id
             deletePlant(plantID)
@@ -158,8 +174,8 @@ const plant_template = {
 add_modif_form.addEventListener('submit', (event) => {
     event.preventDefault()
     console.log(event.submitter.value)
+    const form_data = Object.fromEntries(new FormData(event.target))
     if (event.submitter.value == "add") {
-        const form_data = Object.fromEntries(new FormData(event.target))
         add_plants(form_data);
         const wizard = document.querySelector('#wizard')
         wizard.classList.toggle('hidden')
@@ -168,17 +184,25 @@ add_modif_form.addEventListener('submit', (event) => {
 
 
 
-    } else {
-        const id_to_modify=document.querySelector('#hidden_id').value
-        const plant_index=plants.findIndex((element)=>{
-        if (element.id==id_to_modify) {
-            return element
-            
-        }
+    }
+    if (event.submitter.value == "modif") {
+        const id_to_modify = document.querySelector('#hidden_id').value
+        const plant_index = plants.findIndex((element) => {
+            if (element.id == id_to_modify) {
+                return element
+
+            }
+
+        })
 
 
-    })
-        
+
+        modif_plant(plant_index, form_data)
+        const wizard = document.querySelector('#wizard')
+        wizard.classList.toggle('hidden')
+        add_modif_form.reset()
+
+
 
 
     }
@@ -193,7 +217,7 @@ function add_plants(form_data) {
 
     console.log(form_data)
     Object.keys(add_plant).forEach(key => {
-        console.log("this is key", key);
+        
 
         if (key == "id") {
             add_plant.id = Date.now();
@@ -217,27 +241,44 @@ function add_plants(form_data) {
 
 
 
-function plant_modify(plantID, plant_object) {
+function modif_plant(object_index, plant_object) {
 
-    console.log(plantID, plant_object);
-    const form_modif_btn = document.querySelector('#modif')
-    const form_save_btn = document.querySelector("#add")
-    form_save_btn.classList.add('hidden')
-    form_modif_btn.classList.remove('hidden')
+    const edited_plant = { ...plant_template }
+
+    console.log(plant_object, object_index);
+    Object.keys(edited_plant).forEach(key => {
+        
+
+        
+            if(key!='id'){console.log(plant_object);
+            edited_plant[key] = plant_object[key]
+        
+}
+
+    });
+
     
-    document.querySelector('#hidden_id').value=plant_object.id
-    document.querySelector('#Commun').value=plant_object.name
-    document.querySelector('#scientific_add').value=plant_object.scientificName
-    document.querySelector('#categorie_add').value=plant_object.category
-    document.querySelector('#wateringe_add').value=plant_object.watering
-    document.querySelector('#exposition_add').value=plant_object.exposition
-    document.querySelector('#Quantity').value=plant_object.quantity
-    document.querySelector('#price').value=plant_object.price
-    document.querySelector('#img_url').value=plant_object.image
+        plants[object_index].name=edited_plant.name
+        plants[object_index].scientificName=edited_plant.scientificName
+        plants[object_index].category=edited_plant.category
+        plants[object_index].exposition=edited_plant.exposition
+        plants[object_index].watering=edited_plant.watering
+        plants[object_index].quantity=edited_plant.quantity
+        plants[object_index].price=edited_plant.price
+        plants[object_index].image=edited_plant.image
+        data_loader.plants_storage_handeler(plants)
+        plants_creation()
+       
+    
+
     
     
-   
-    
+
+
+
+
+
+
 
 
 
@@ -248,44 +289,44 @@ function plant_modify(plantID, plant_object) {
 function deletePlant(plantID) {
     const DeletePlantId = plants.findIndex((element) => {
         if (element.id == plantID) {
-           return element
+            return element
 
         }
     })
     console.log(DeletePlantId);
-     Swal.fire({
-                title: "Are you sure?",
-                text: "You won't be able to revert this!",
-                icon: "warning",
-                showCancelButton: true,
-                confirmButtonColor: "#3085d6",
-                cancelButtonColor: "#d33",
-                confirmButtonText: "Yes, delete it!"
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    Swal.fire({
-                        title: "Deleted!",
-                        text: "Your file has been deleted.",
-                        icon: "success"
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: "Deleted!",
+                text: "Your file has been deleted.",
+                icon: "success"
 
-                    }
+            }
 
 
-                    )
-                    plants.splice(DeletePlantId,1)
-                    data_loader.plants_storage_handeler(plants)
+            )
+            plants.splice(DeletePlantId, 1)
+            data_loader.plants_storage_handeler(plants)
 
-                };
-            });
+        };
+    });
 
 }
 
 
 
-const filter_input_category=document.querySelector('#categorie')
-const filter_input_search=document.querySelector('#search_input')
-function Filltering_plants(filterByCategory,filterBySearch){
-    const fillteredPlants =
+const filter_input_category = document.querySelector('#categorie')
+const filter_input_search = document.querySelector('#search_input')
+function Filltering_plants(filterByCategory, filterBySearch) {
+    const fillteredPlants = null
 
 
 }
