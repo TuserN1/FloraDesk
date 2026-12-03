@@ -172,7 +172,6 @@ const plant_template = {
 
 add_modif_form.addEventListener('submit', (event) => {
     event.preventDefault()
-    console.log(event.submitter.value)
     const form_data = Object.fromEntries(new FormData(event.target))
     if (event.submitter.value == "add") {
         add_plants(form_data);
@@ -214,7 +213,6 @@ add_modif_form.addEventListener('submit', (event) => {
 function add_plants(form_data) {
     const add_plant = { ...plant_template }
 
-    console.log(form_data)
     Object.keys(add_plant).forEach(key => {
         
 
@@ -223,7 +221,6 @@ function add_plants(form_data) {
 
         } else {
 
-            console.log(form_data[key]);
             add_plant[key] = form_data[key]
         }
 
@@ -244,15 +241,11 @@ function modif_plant(object_index, plant_object) {
 
     const edited_plant = { ...plant_template }
 
-    console.log(plant_object, object_index);
     Object.keys(edited_plant).forEach(key => {
         
 
         
-            if(key!='id'){console.log(plant_object);
-            edited_plant[key] = plant_object[key]
-        
-}
+            if(key!='id'){edited_plant[key] = plant_object[key]}
 
     });
 
@@ -291,7 +284,6 @@ function kpi_manager(plants){
     })
     const cretique_counter=document.querySelector('#critique')
     cretique_counter.textContent=critique_stock.length
-    console.log(critique_stock);
 
     const stock_reference=plants.length
     const reference_holder=document.querySelector('#reference')
@@ -350,7 +342,7 @@ function deletePlant(plantID) {
             data_loader.plants_storage_handeler(plants)
 
         };
-        
+
     });
 
 }
