@@ -3,12 +3,11 @@ const plants = JSON.parse(localStorage.getItem('plants'))
 
 export function plants_creation(plants_data = plants) {
     data_loader.loading_plants()
+    kpi_manager(plants)
 
     const plants_erea = document.querySelector('#plants_erea')
     plants_erea.textContent = ""
-    const stock_contity = document.querySelector('#stock_contity')
     const totale_holder = document.querySelector('#money')
-    stock_contity.textContent = plants_data.length
     let total_value = 0;
     plants_data.forEach(element => {
 
@@ -286,6 +285,35 @@ function modif_plant(object_index, plant_object) {
 }
 
 
+function kpi_manager(plants){
+    const critique_stock=plants.filter((e)=>{
+        return e.quantity<=5
+    })
+    const cretique_counter=document.querySelector('#critique')
+    cretique_counter.textContent=critique_stock.length
+    console.log(critique_stock);
+
+    const stock_reference=plants.length
+    const reference_holder=document.querySelector('#reference')
+    reference_holder.textContent=stock_reference
+
+
+    let stock_totale=0
+    plants.forEach((e)=>{
+
+        stock_totale+=Number(e.quantity)
+    })
+    const stock_contity = document.querySelector('#stock_contity')
+    stock_contity.textContent=stock_totale
+}
+
+
+
+
+
+
+
+
 function deletePlant(plantID) {
     const DeletePlantId = plants.findIndex((element) => {
         if (element.id == plantID) {
@@ -293,7 +321,6 @@ function deletePlant(plantID) {
 
         }
     })
-    console.log(DeletePlantId);
     Swal.fire({
         title: "Are you sure?",
         text: "You won't be able to revert this!",
@@ -302,7 +329,13 @@ function deletePlant(plantID) {
         confirmButtonColor: "#3085d6",
         cancelButtonColor: "#d33",
         confirmButtonText: "Yes, delete it!"
+
+
+
     }).then((result) => {
+
+
+
         if (result.isConfirmed) {
             Swal.fire({
                 title: "Deleted!",
@@ -317,6 +350,7 @@ function deletePlant(plantID) {
             data_loader.plants_storage_handeler(plants)
 
         };
+        
     });
 
 }

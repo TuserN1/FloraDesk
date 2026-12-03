@@ -18,7 +18,7 @@
         <div id="page_logo" class="text-xl font-bold">🌿 FloraDesk</div>
         <nav>
             <ul class="flex gap-4">
-                <li><a href="#tableau_de_bord">Tableau de bord</a></li>
+                <li><a href="./FloraDesk.html">Tableau de bord</a></li>
                 <li><a href="./meteo.html">Météo</a></li>
                 <li><a href="#inventaire">Inventaire</a></li>
             </ul>
@@ -31,7 +31,7 @@
             <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="flex flex-col p-4 bg-white rounded shadow">
                     <span>Références en stock</span>
-                    <span class="text-2xl font-bold">12</span>
+                    <span id="reference" class="text-2xl font-bold"></span>
                 </div>
                 <div class="flex flex-col p-4 bg-white rounded shadow">
                     <span>Unités en stock</span>
@@ -42,8 +42,8 @@
                     <span id="money" class="text-2xl font-bold"> </span>
                 </div>
                 <div class="flex flex-col p-4 bg-white rounded shadow">
-                    <span>En stock critique (≤ 5)</span>
-                    <span class="text-2xl font-bold text-red-600">4</span>
+                    <span>En stock critique </span>
+                    <span id="critique" class="text-2xl font-bold text-red-600"></span>
                 </div>
             </section>
         </section>
