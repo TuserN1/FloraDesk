@@ -214,7 +214,7 @@ function add_plants(form_data) {
     const add_plant = { ...plant_template }
 
     Object.keys(add_plant).forEach(key => {
-        
+
 
         if (key == "id") {
             add_plant.id = Date.now();
@@ -242,29 +242,29 @@ function modif_plant(object_index, plant_object) {
     const edited_plant = { ...plant_template }
 
     Object.keys(edited_plant).forEach(key => {
-        
 
-        
-            if(key!='id'){edited_plant[key] = plant_object[key]}
+
+
+        if (key != 'id') { edited_plant[key] = plant_object[key] }
 
     });
 
-    
-        plants[object_index].name=edited_plant.name
-        plants[object_index].scientificName=edited_plant.scientificName
-        plants[object_index].category=edited_plant.category
-        plants[object_index].exposition=edited_plant.exposition
-        plants[object_index].watering=edited_plant.watering
-        plants[object_index].quantity=edited_plant.quantity
-        plants[object_index].price=edited_plant.price
-        plants[object_index].image=edited_plant.image
-        data_loader.plants_storage_handeler(plants)
-        plants_creation()
-       
-    
 
-    
-    
+    plants[object_index].name = edited_plant.name
+    plants[object_index].scientificName = edited_plant.scientificName
+    plants[object_index].category = edited_plant.category
+    plants[object_index].exposition = edited_plant.exposition
+    plants[object_index].watering = edited_plant.watering
+    plants[object_index].quantity = edited_plant.quantity
+    plants[object_index].price = edited_plant.price
+    plants[object_index].image = edited_plant.image
+    data_loader.plants_storage_handeler(plants)
+    plants_creation()
+
+
+
+
+
 
 
 
@@ -278,25 +278,25 @@ function modif_plant(object_index, plant_object) {
 }
 
 
-function kpi_manager(plants){
-    const critique_stock=plants.filter((e)=>{
-        return e.quantity<=5
+function kpi_manager(plants) {
+    const critique_stock = plants.filter((e) => {
+        return e.quantity <= 5
     })
-    const cretique_counter=document.querySelector('#critique')
-    cretique_counter.textContent=critique_stock.length
+    const cretique_counter = document.querySelector('#critique')
+    cretique_counter.textContent = critique_stock.length
 
-    const stock_reference=plants.length
-    const reference_holder=document.querySelector('#reference')
-    reference_holder.textContent=stock_reference
+    const stock_reference = plants.length
+    const reference_holder = document.querySelector('#reference')
+    reference_holder.textContent = stock_reference
 
 
-    let stock_totale=0
-    plants.forEach((e)=>{
+    let stock_totale = 0
+    plants.forEach((e) => {
 
-        stock_totale+=Number(e.quantity)
+        stock_totale += Number(e.quantity)
     })
     const stock_contity = document.querySelector('#stock_contity')
-    stock_contity.textContent=stock_totale
+    stock_contity.textContent = stock_totale
 }
 
 
@@ -347,12 +347,68 @@ function deletePlant(plantID) {
 
 }
 
-
+const filter = {}
 
 const filter_input_category = document.querySelector('#categorie')
+filter_input_category.addEventListener('change', () => {
+    filter.category = filter_input_category.value
+    Filltering_plants(filter, plants)
+
+})
 const filter_input_search = document.querySelector('#search_input')
-function Filltering_plants(filterByCategory, filterBySearch) {
-    const fillteredPlants = null
+filter_input_search.addEventListener('input', () => {
+    filter.name = filter_input_search.value
+    console.log('this is the filter', filter);
+
+    Filltering_plants(filter, plants)
+
+})
+function Filltering_plants(filter, plants) {
+    const filltered_plantes = plants.filter((element) => {
+        if (Object.keys(filter).length != 0) {
+            console.log('in');
+
+            if (Object.keys(filter).length == 1|| filter.name=="" && filter.category=="") {
+
+                console.log('in1');
+
+                if (element.category == filter.category || element.name.toLowerCase() == filter.name.toLowerCase()) {
+                    console.log('in2');
+
+                    return element
+                }
+
+            } else {
+                if (element.category == filter.category && element.name.toLowerCase() == filter.name.toLowerCase()
+                ) {
+                    return element
+                }
+            }
+        } else return plants
+
+
+    })
+    plants_creation(filltered_plantes)
+    console.log('filterd data', filltered_plantes, filter);
+
+
+
+}
+
+const reset_filter = document.querySelector('#reset_filter')
+reset_filter.addEventListener('click', () => {
+
+    plants_creation()
+})
+
+
+
+const sorting_input=document.querySelector('change',)
+function sortingPlants(method){
+    const sortedPlants= plants.tosorted((a,b)=>{
+        a.method-b.method
+
+    })
 
 
 }
