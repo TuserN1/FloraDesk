@@ -10,40 +10,17 @@
     <script type="module" src="./js/main.js"></script>
 </head>
 <body>
+    <header class="flex flex-col md:flex-row justify-between items-center gap-2 p-4 bg-green-800 text-white">
+        <div id="page_logo" class="text-xl font-bold">🌿 FloraDesk</div>
+        <nav>
+            <ul class="flex gap-4">
+                <li><a href="./FloraDesk.html">Tableau de bord</a></li>
+                <li><a href="./meteo.html">Météo</a></li>
+                <li><a href="#inventaire">Inventaire</a></li>
+            </ul>
+        </nav>
+    </header>
     
-    <section id="meteo" class="m-6 p-4 bg-white rounded shadow">
-            <section class="mb-4">
-                <h3 class="text-xl font-bold mb-2">Météo de la pépinière</h3>
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-sm text-gray-500">Choisissez une ville proposée ou saisissez-en une autre.</span>
-                    <label>
-                        <input type="text" placeholder="Ville" class="border border-gray-300 rounded p-2">
-                    </label>
-                    <button class="bg-green-700 text-white rounded px-4 py-2">Afficher</button>
-                </div>
-            </section>
-            <section>
-                <h4 class="font-bold">Berkane, Oriental, Maroc</h4>
-                <span class="text-sm text-gray-500">Partiellement nuageux</span>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
-                    <div class="flex flex-col p-3 bg-green-100 rounded">
-                        <span>Température</span>
-                        <span class="font-bold">14.2 °C</span>
-                    </div>
-                    <div class="flex flex-col p-3 bg-green-100 rounded">
-                        <span>Vent</span>
-                        <span class="font-bold">1.6 km/h</span>
-                    </div>
-                    <div class="flex flex-col p-3 bg-green-100 rounded">
-                        <span>Précipitations</span>
-                        <span class="font-bold">0 mm</span>
-                    </div>
-                    <div class="flex flex-col p-3 bg-green-100 rounded">
-                        <span>Risque de pluie</span>
-                        <span class="font-bold">3 %</span>
-                    </div>
-                </div>
-            </section>
-        </section>
+
 </body>
 </html>

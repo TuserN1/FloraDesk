@@ -1,8 +1,11 @@
 import * as data_loader from "./data.js";
 const plants = JSON.parse(localStorage.getItem('plants'))
+const CITY_HOLDER=document.querySelector('#city_select')
 
 export function plants_creation(plants_data = plants) {
     data_loader.loading_plants()
+    data_loader.cityData()
+    addCityOptions()
     kpi_manager(plants)
 
     const plants_erea = document.querySelector('#plants_erea')
@@ -10,7 +13,7 @@ export function plants_creation(plants_data = plants) {
     const totale_holder = document.querySelector('#money')
     let total_value = 0;
     plants_data.forEach(element => {
-
+        
         total_value += Number(element.price);
         const plant_holder = document.createElement('div')
         const plant_buttons = document.createElement('div')
@@ -93,6 +96,22 @@ export function plants_creation(plants_data = plants) {
     totale_holder.textContent = `${total_value}DH`
 }
 plants_creation()
+
+
+
+
+function addCityOptions(){
+    const citys=JSON.parse(localStorage.getItem('citys'))
+        citys.forEach(city => {
+            const option=document.createElement('option')
+             option.textContent=city.names.en
+             option.value=city.names.en
+             CITY_HOLDER.append(option)
+            
+        });
+
+    
+}
 
 
 
@@ -193,8 +212,6 @@ add_modif_form.addEventListener('submit', (event) => {
 
         })
 
-
-
         modif_plant(plant_index, form_data)
         const wizard = document.querySelector('#wizard')
         wizard.classList.toggle('hidden')
@@ -264,17 +281,6 @@ function modif_plant(object_index, plant_object) {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -282,6 +288,7 @@ function kpi_manager(plants) {
     const critique_stock = plants.filter((e) => {
         return e.quantity <= 5
     })
+
     const cretique_counter = document.querySelector('#critique')
     cretique_counter.textContent = critique_stock.length
 
@@ -412,3 +419,17 @@ function sortingPlants(method){
 
 
 }
+
+
+
+
+
+//wether select city detection
+
+CITY_HOLDER.addEventListener('change',async (e)=>{
+    const object_city={}
+    object_city.name=e.currentTarget.value
+   await  data_loader.geo_api_ByName(object_city)
+
+    
+})

@@ -18,8 +18,8 @@
         <div id="page_logo" class="text-xl font-bold">🌿 FloraDesk</div>
         <nav>
             <ul class="flex gap-4">
-                <li><a href="./FloraDesk.html">Tableau de bord</a></li>
-                <li><a href="./meteo.html">Météo</a></li>
+                <li><a href="#tableau_de_bord">Tableau de bord</a></li>
+                <li><a href="#meteo">Météo</a></li>
                 <li><a href="#inventaire">Inventaire</a></li>
             </ul>
         </nav>
@@ -48,10 +48,49 @@
             </section>
         </section>
 
+            <section id="meteo" class="m-6 p-4 bg-white rounded shadow">
+            <section class="mb-4">
+                <h3 class="text-xl font-bold mb-2">Météo de la pépinière</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm text-gray-500">Choisissez une ville proposée ou saisissez-en une autre.</span>
+                    <label>
+                        <select name="city" id="city_select">
+                            <option value="current">current</option>
+                        </select>
+                    </label>
+                    <button class="bg-green-700 text-white rounded px-4 py-2">Afficher</button>
+                </div>
+            </section>
+            <section>
+                <h4 class="font-bold">Berkane, Oriental, Maroc</h4>
+                <span class="text-sm text-gray-500">Partiellement nuageux</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  gap-4 mt-2">
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Température</span>
+                        <span class="font-bold">14.2 °C</span>
+                    </div>
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Vent</span>
+                        <span class="font-bold">1.6 km/h</span>
+                    </div>
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Précipitations</span>
+                        <span class="font-bold">0 mm</span>
+                    </div>
+                    <div class="flex flex-col p-3 bg-green-100 rounded">
+                        <span>Risque de pluie</span>
+                        <span class="font-bold">3 %</span>
+                    </div>
+                </div>
+            </section>
+        </section>
+
        
 
         <section id="inventaire">
             <h3 class="text-xl font-bold mb-2">Inventaire</h3>
+                <button id="reset_filter" class="bg-lime-400 w-max px-6 py-2 rounded-md">reset filter</button>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <label class="flex flex-col">Rechercher
                     <input id="search_input" type="text" placeholder="search" class="bg-white border border-gray-300 rounded p-2">
@@ -68,7 +107,6 @@
                         <option>Prix croissant</option>
                     </select>
                 </label>
-                <button id="reset_filter">reset</button>
             </div>
             <div class="felx justify-center w-full m-4" >
                 <button class="bg-green-700 text-white rounded px-4 py-2" id="new_plant">new plant</button>
