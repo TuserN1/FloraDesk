@@ -373,9 +373,9 @@ filter_input_search.addEventListener('input', () => {
 function Filltering_plants(filter, plants) {
     const filltered_plantes = plants.filter((element) => {
         if (Object.keys(filter).length != 0) {
-            console.log('in');
+            console.log(filter);
 
-            if (Object.keys(filter).length == 1|| filter.name=="" && filter.category=="") {
+            if (Object.keys(filter).length == 1) {
 
                 console.log('in1');
 
@@ -410,9 +410,9 @@ reset_filter.addEventListener('click', () => {
 
 
 
-const sorting_input=document.querySelector('change',)
+const sorting_input=document.querySelector('change',sortingPlants)
 function sortingPlants(method){
-    const sortedPlants= plants.tosorted((a,b)=>{
+    const sortedPlants= plants.toSorted((a,b)=>{
         a.method-b.method
 
     })
@@ -426,10 +426,26 @@ function sortingPlants(method){
 
 //wether select city detection
 
-CITY_HOLDER.addEventListener('change',async (e)=>{
-    const object_city={}
+CITY_HOLDER.addEventListener('change',async(e)=>{
+    const object_city={count: 1}
     object_city.name=e.currentTarget.value
-   await  data_loader.geo_api_ByName(object_city)
+    const curentWither= data_loader.geo_api_ByName(object_city)
 
     
+     witherDisplay(await curentWither)
 })
+
+ function witherDisplay( wetherData){
+    console.log(  wetherData
+    );
+    
+    const TEMP_HOLDER=document.querySelector('#temp')
+    const WIND_HOLDER=document.querySelector('#wind')
+    const PRECIPITATION_HOLDER=document.querySelector('#PRECIPITATION')
+    const RAIN_HOLDER=document.querySelector('#rain')
+    TEMP_HOLDER.textContent=`${wetherData.temperature_2m}%`
+    WIND_HOLDER.textContent=`${wetherData.wind_speed_10m}%`
+    PRECIPITATION_HOLDER.textContent=`${wetherData.precipitation}%`
+    RAIN_HOLDER.textContent=`${wetherData.rain}%`
+
+}

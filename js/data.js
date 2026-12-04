@@ -37,18 +37,28 @@ export async function geo_api_ByName(object_city){
     const geo_data = await axios.get(url.toString())
     console.log(geo_data);
     console.log(geo_data.data.results);
-const geo={current: 'temperature_2m,wind_speed_10m,precipitation,rain'}
+
+    const geo={current: 'temperature_2m,wind_speed_10m,precipitation,rain'}
+    if (geo_data.data.results){
+        geo.latitude=geo_data.data.results[0].latitude 
+        geo.longitude =geo_data.data.results[0].longitude 
+    }
+
+   return MeteoApi(geo)
+
 
 
 }
 
 
 export async function MeteoApi(geo){
+    
+    
      const url =new URL('https://api.open-meteo.com/v1/forecast?')
     url.search = new URLSearchParams(geo).toString()
     const City_Data=await axios.get(url.toString())
     
-    console.log(City_Data);
+    return City_Data.data.current
     
 
 }
