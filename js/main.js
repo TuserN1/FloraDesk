@@ -71,7 +71,7 @@ export function plants_creation(plants_data = plants) {
         plant_holder.classList.add('bg-white', 'rounded-md', 'shadow', 'p-3')
         plant_buttons.classList.add('flex', 'justify-between', 'w-full', 'mb-2', 'px-1', 'h-8')
         edit_button.classList.add('border', 'rounded-md', 'px-2', 'bg-gray-100', 'hover:bg-gray-300')
-        delete_button.classList.add('border', 'rounded', 'px-2', 'bg-red-100', 'hover:bg-red-300')
+        delete_button.classList.add('shadow-2xl', 'rounded', 'px-2', 'bg-red-100', 'hover:bg-red-300')
         plant_image.classList.add('w-full', 'h-45', 'rounded-xl', 'object-cover')
         plant_content.classList.add('flex', 'flex-col', 'mt-2', 'p-2')
         plant_name.classList.add('text-2xl', 'font-medium', 'text-heading', 'font-extrabold', 'pb-2')
@@ -263,39 +263,120 @@ function form_choices() {
 
 ADD_MODIF_FORM.addEventListener('submit', (event) => {
     event.preventDefault()
-    const form_data = Object.fromEntries(new FormData(event.target))
-    if (event.submitter.value == "add") {
-        add_plants(form_data);
-        const wizard = document.querySelector('#wizard')
-        wizard.classList.toggle('hidden')
-        ADD_MODIF_FORM.reset()
+    if (validation(event)) {
+
+
+        const form_data = Object.fromEntries(new FormData(event.target))
+        if (event.submitter.value == "add") {
+            add_plants(form_data);
+            const wizard = document.querySelector('#wizard')
+            wizard.classList.toggle('hidden')
+            ADD_MODIF_FORM.reset()
 
 
 
 
 
-    }
-    if (event.submitter.value == "modif") {
-        const id_to_modify = document.querySelector('#hidden_id').value
-        const plant_index = plants.findIndex((element) => {
-            if (element.id == id_to_modify) {
-                return element
+        }
+        if (event.submitter.value == "modif") {
+            const id_to_modify = document.querySelector('#hidden_id').value
+            const plant_index = plants.findIndex((element) => {
+                if (element.id == id_to_modify) {
+                    return element
 
-            }
+                }
 
-        })
+            })
 
-        modif_plant(plant_index, form_data)
-        const wizard = document.querySelector('#wizard')
-        wizard.classList.toggle('hidden')
-        ADD_MODIF_FORM.reset()
-
-
+            modif_plant(plant_index, form_data)
+            const wizard = document.querySelector('#wizard')
+            wizard.classList.toggle('hidden')
+            ADD_MODIF_FORM.reset()
 
 
+
+
+        }
     }
 
 })
+
+
+
+
+//validataion function 
+function validation(event) {
+    let isValid = true
+    const inputs = event.target.querySelectorAll('input')
+    console.log(inputs);
+    
+
+    const CURENT_NAME = inputs[1].value
+    const NAME_REGIX = /^[a-zA-Z]+( [a-zA-Z]+)?$/;
+    const SPAN_MESSAGE_CURENT_NAME = inputs[1].nextElementSibling
+    if (!NAME_REGIX.test(CURENT_NAME)) {
+        
+        
+        isValid= false
+    SPAN_MESSAGE_CURENT_NAME.classList.remove('hidden')
+        
+    
+    }else SPAN_MESSAGE_CURENT_NAME.classList.add('hidden')
+
+    const SCIENTIFIC_NAME = inputs[2].value
+    const SCIENTIFIC_NAME_REGIX = /^[a-zA-Z]+( [a-zA-Z]+)?$/;
+     const SPAN_MESSAGE_SCIENTIFIC_NAME = inputs[2].nextElementSibling
+    if (!SCIENTIFIC_NAME_REGIX.test(SCIENTIFIC_NAME)) {
+        
+        
+        isValid= false
+    SPAN_MESSAGE_SCIENTIFIC_NAME.classList.remove('hidden')
+        
+    
+    }else SPAN_MESSAGE_SCIENTIFIC_NAME.classList.add('hidden')
+
+    const PRICE = inputs[4].value
+    const PRICE_REGIX = /^(0\.(0[1-9]|[1-9]\d?)|[1-9]\d*(\.\d{1,2})?)$/
+     const SPAN_MESSAGE_PRICE = inputs[4].nextElementSibling
+    if (!PRICE_REGIX.test(PRICE)) {
+        
+        
+        isValid= false
+    SPAN_MESSAGE_PRICE.classList.remove('hidden')
+
+     }else SPAN_MESSAGE_PRICE.classList.add('hidden')
+    const QUANTITY = inputs[3].value
+    const QUANTITY_REGIX= /^[1-9]\d*$/
+    const SPAN_MESSAGE_QUANTITY = inputs[3].nextElementSibling
+    if (!QUANTITY_REGIX.test(QUANTITY)) {
+        
+        
+        isValid= false
+    SPAN_MESSAGE_QUANTITY.classList.remove('hidden')
+    }else SPAN_MESSAGE_QUANTITY.classList.add('hidden')
+
+    const URL= inputs[5].value
+    const SPAN_MESSAGE_URL=inputs[5].nextElementSibling
+    const URL_REGIX=/^https?:\/\/[^\s/$.?#].[^\s]*\.(jpg|jpeg|png|webp)(\?.*)?$/
+    if (!URL_REGIX.test(URL)) {
+        
+        
+        isValid= false
+    SPAN_MESSAGE_URL.classList.remove('hidden')
+    }else SPAN_MESSAGE_URL.classList.add('hidden')
+
+
+
+
+    if(!NAME_REGIX.test(CURENT_NAME)){
+
+    }
+
+    return isValid
+
+
+
+}
 // function form_validation(form_data){
 
 
@@ -378,8 +459,9 @@ function kpi_manager(plants) {
 
     cretique_counter.textContent = critique_stock.length
     if (out_of_stock.length) {
-        OUT_OF_STOCK_COUNTER.parentElement.classList.remove('hidden')}
-        OUT_OF_STOCK_COUNTER.textContent = out_of_stock.length
+        OUT_OF_STOCK_COUNTER.parentElement.classList.remove('hidden')
+    }
+    OUT_OF_STOCK_COUNTER.textContent = out_of_stock.length
 
 
     const stock_reference = plants.filter((e) => {
@@ -490,46 +572,49 @@ SORTING_INPUT.addEventListener('change', (e) => {
 
 
 function sortingPlants(method, plants) {
-    let sortedPlants=[];
-    
+    let sortedPlants = [];
+
     if (method == 'Toutes') {
         plants_creation()
 
     } else if (method == 'Prix décroissant') {
-        sortedPlants = plants.toSorted((a, b) =>  {return b.price-a.price
-}
-        
-        
-        
-    )
+        sortedPlants = plants.toSorted((a, b) => {
+            return b.price - a.price
+        }
 
-    }else if (method == 'most') {
-        sortedPlants = plants.toSorted((a, b) =>  {return b.quantity-a.quantity
-}
-        
-        
-        
-    )
 
-    }else if (method == 'least') {
-        sortedPlants = plants.toSorted((a, b) =>  {return a.quantity-b.quantity
-}
-        
-        
-        
-    )
 
-    }  else if (method == 'Prix croissant') {
+        )
+
+    } else if (method == 'most') {
+        sortedPlants = plants.toSorted((a, b) => {
+            return b.quantity - a.quantity
+        }
+
+
+
+        )
+
+    } else if (method == 'least') {
+        sortedPlants = plants.toSorted((a, b) => {
+            return a.quantity - b.quantity
+        }
+
+
+
+        )
+
+    } else if (method == 'Prix croissant') {
 
         sortedPlants = plants.toSorted(
             (a, b) => {
-                return a.price-b.price
+                return a.price - b.price
 
             }
 
         )
 
-    }else if (method == 'a_z') {
+    } else if (method == 'a_z') {
 
         sortedPlants = plants.toSorted(
             (a, b) => {
@@ -539,7 +624,7 @@ function sortingPlants(method, plants) {
 
         )
 
-    }else if (method == 'z_a') {
+    } else if (method == 'z_a') {
 
         sortedPlants = plants.toSorted(
             (a, b) => {
@@ -550,10 +635,10 @@ function sortingPlants(method, plants) {
         )
 
     }
-        
-        
-        
-        plants_creation(sortedPlants)
+
+
+
+    plants_creation(sortedPlants)
 
 }
 
@@ -582,7 +667,7 @@ CITY_HOLDER.dispatchEvent(new Event('change'));
 
 
 function witherDisplay(wetherData) {
-    
+
 
     const TEMP_HOLDER = document.querySelector('#temp')
     const WIND_HOLDER = document.querySelector('#wind')

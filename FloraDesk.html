@@ -29,7 +29,7 @@
 
     <main class="max-w-5xl mx-auto p-4">
         <section id="tableau_de_bord" class="mb-6">
-            <h3 class="text-xl font-bold mb-2">Tableau de bord</h3>
+            <h3 class="text-xl font-bold mb-2 border-b-3 w-max pl-1 pr-6">Tableau de bord</h3>
             <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="flex flex-col p-4 bg-white rounded shadow">
                     <span>Références en stock</span>
@@ -57,10 +57,10 @@
             </section>
         </section>
 
-        <section id="meteo" class="grid grid-cols-1 md:grid-cols-2 p-4 bg-white gap-4 rounded shadow ">
+        <section id="meteo" class="grid grid-cols-1 md:grid-cols-2 p-4 bg-white gap-4 rounded shadow-xl ">
             <section class="flex flex-col gap-2">
                
-                <div class="container " style="display:none;">
+                <div class="container " id="meteo_loader" style="display:none;">
                     <div class="cloud front">
                         <span class="left-front"></span>
                         <span class="right-front"></span>
@@ -72,10 +72,11 @@
                         <span class="right-back"></span>
                     </div>
                 </div>
-                <div>
-                    <h4 class="font-bold">Berkane, Maroc</h4>
+               <div >
+                 <div>
+                    <h4 id="city_display" class="font-bold"></h4>
                     <span class="text-sm text-gray-500">Partiellement nuageux</span>
-                </div>
+                </div >
                 <div class="grid grid-cols-2   gap-4 mt-2">
                     <div class="flex flex-col h-20 p-3 bg-[#DDE3CF] rounded">
                         <span class="meteo_txt">Température</span>
@@ -94,9 +95,10 @@
                         <span id="rain" class="meteo_txt font-bold"></span>
                     </div>
                 </div>
+               </div>
             </section>
-            <section class="mb-4">
-                <h3 class="text-xl font-bold mb-2">Météo de la pépinière</h3>
+            <section class="mb-4 ">
+                <h3 class="text-xl font-bold mb-2 border-b-3 w-max pl-1 pr-6">Météo de la pépinière</h3>
                 <div class="flex flex-wrap h-full items-center gap-2 justify-between">
                     <div class=" pt-auto flex flex-col">
                         <span class="text-sm text-gray-500">Choisissez une ville proposée ou saisissez-en une
@@ -115,8 +117,8 @@
 
 
 
-        <section id="inventaire">
-            <h3 class="text-xl font-bold mb-2">Inventaire</h3>
+        <section id="inventaire" class=" shadow-md  pt-4 mt-2 ">
+            <h3 class="text-xl font-bold mb-4 ml-3 border-b-3  w-max pl-1 pr-6">Inventaire</h3>
             <button id="reset_filter" class="bg-lime-400 w-max px-6 py-2 rounded-md">reset filter</button>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
@@ -159,26 +161,30 @@
                         Commun name
                         <input type="text" id="Commun" name="name" placeholder="Commun name" required
                             class="w-full rounded border border-gray-300 px-3 py-2">
+                            <span class=" hidden text-xs! text-red-300 font-normal!">only english alphabet no /.?*% </span>
                     </label>
                     <label class="flex flex-col gap-1 text-sm text-gray-700">
                         Scientific Name
                         <input type="text" id="scientific_add" name="scientificName" placeholder=" Scientific Name"
                             required class="w-full rounded border border-gray-300 px-3 py-2">
+                            <span class=" hidden text-xs! text-red-300 font-normal!">only english alphabet no /.?*%</span>
+
                     </label>
 
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <label class="flex flex-col gap-1 text-sm text-gray-700">
                             Category
-                            <select id="categorie_add" name="category"
+                            <select required id="categorie_add" name="category"
                                 class="w-full rounded border border-gray-300 px-3 py-2">
 
 
                             </select>
+
                         </label>
                         <label class="flex flex-col gap-1 text-sm text-gray-700">
                             watering
-                            <select id="wateringe_add" name="watering"
+                            <select required id="wateringe_add" name="watering"
                                 class="w-full rounded border border-gray-300 px-3 py-2">
 
 
@@ -187,7 +193,7 @@
 
                         <label class="flex flex-col gap-1 text-sm text-gray-700">
                             Exposition
-                            <select id="exposition_add" name="exposition"
+                            <select required id="exposition_add" name="exposition"
                                 class="w-full rounded border border-gray-300 px-3 py-2">
 
 
@@ -195,20 +201,26 @@
                         </label>
                         <label class="flex flex-col gap-1 text-sm text-gray-700">
                             Quantity
-                            <input type="number" name="quantity" id="Quantity"
+                            <input required type="number" name="quantity" id="Quantity"
                                 class="w-full rounded border border-gray-300 px-3 py-2">
+                            <span class=" hidden text-xs! text-red-300 font-normal!">only numbers no alphabets and /.?*%</span>
+
 
                         </label>
                         <label class="flex flex-col gap-1 text-sm text-gray-700">
                             Price (DH)
-                            <input step="0.01" type="number" name="price" id="price"
+                            <input required step="0.01" type="number" name="price" id="price"
                                 class="w-full rounded border border-gray-300 px-3 py-2">
+                            <span class=" hidden text-xs! text-red-300 font-normal!">only numbers no alphabets and /.?*%</span>
+
                         </label>
                     </div>
 
                     <label>URL of the image
-                        <input type="url" name="image" id="img_url" placeholder="https://..."
+                        <input required type="url" name="image" id="img_url" placeholder="https://..."
                             class="w-full rounded border border-gray-300 px-3 py-2">
+                            <span class="hidden text-xs! text-red-300 font-normal!">Please enter a valid URL starting with http:// or https:// (https://example.com).</span>
+
                     </label>
 
                     <div class="flex items-center justify-center gap-2 pt-4">
