@@ -70,7 +70,7 @@ export function plants_creation(plants_data = plants) {
 
         plant_holder.classList.add('bg-white', 'rounded-md', 'shadow', 'p-3')
         plant_buttons.classList.add('flex', 'justify-between', 'w-full', 'mb-2', 'px-1', 'h-8')
-        edit_button.classList.add('border', 'rounded-md', 'px-2', 'bg-gray-100', 'hover:bg-gray-300')
+        edit_button.classList.add('border', 'rounded-md', 'px-2','text-xs', 'bg-gray-100', 'hover:bg-gray-300')
         delete_button.classList.add('shadow-2xl', 'rounded', 'px-2', 'bg-red-100', 'hover:bg-red-300')
         plant_image.classList.add('w-full', 'h-45', 'rounded-xl', 'object-cover')
         plant_content.classList.add('flex', 'flex-col', 'mt-2', 'p-2')
@@ -94,7 +94,7 @@ export function plants_creation(plants_data = plants) {
 
         if (element.quantity <= 5) {
             plant_contity.classList.add('text-red-600')
-            CRETIC_BANER.classList.add('bg-red-300', 'w-full', 'rounded-md', 'flex', 'items-center', 'justify-center', 'mx-2')
+            CRETIC_BANER.classList.add('bg-red-300', 'w-full','md:text-xs', 'rounded-md', 'flex', 'items-center', 'justify-center', 'mx-2')
             if (element.quantity == 0) {
                 CRETIC_BANER.textContent = "out of stock"
 

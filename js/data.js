@@ -17,6 +17,8 @@ export async function loading_plants() {
 
 export async function cityData(){
     const wither_loader=document.querySelector('#meteo_loader')
+    const wither_DISPLAY=document.querySelector('#meteo_display')
+    wither_DISPLAY.style.display='none'
     wither_loader.style.display = 'block'
          const data = await axios.get("./data/citys.json")
     const citys = data.data.meteoData
@@ -54,15 +56,17 @@ export async function geo_api_ByName(object_city){
         geo.longitude =geo_data.data.results[0].longitude 
     }
     const wither_loader=document.querySelector('#meteo_loader')
-    wither_loader.style.display = 'none'
-    return MeteoApi(geo)
+      const wither_DISPLAY=document.querySelector('#meteo_display')
+      wither_DISPLAY.style.display='block'
+      wither_loader.style.display = 'none'
+      return MeteoApi(geo)
     }catch(error){
         Swal.fire({
-  icon: "error",
-  title: `Ooops!..${error.title}`,
-  text: error.message,
-  
-});
+            icon: "error",
+            title: `Ooops!..${error.title}`,
+            text: error.message,
+            
+        });
     }
 
 
