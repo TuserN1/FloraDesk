@@ -1,0 +1,900 @@
+{
+    "meteoData": [
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "بني يخلف",
+                "en": "Ben Yakhlef",
+                "fr": "Ben Yakhlef"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "المحمدية",
+                "en": "Mohammadia",
+                "fr": "Mohammadia"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "برشيد",
+                "en": "Berrechid",
+                "fr": "Berrechid"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "أولاد احريز ساحل",
+                "en": "Oulad H'Riz Sahel",
+                "fr": "Oulad H'Riz Sahel"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "أولاد امراح",
+                "en": "Oulad M'rah",
+                "fr": "Oulad M'rah"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "أولاد سيدي بن داود",
+                "en": "Oulad Sidi Ben Daoud",
+                "fr": "Oulad Sidi Ben Daoud"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "سيدي رحال شطاي",
+                "en": "Sidi Rahhal Chatai",
+                "fr": "Sidi Rahhal Chataï"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "بئر جديد",
+                "en": "Bir Jdid",
+                "fr": "Bir Jdid"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "الجديدة",
+                "en": "El Jadida",
+                "fr": "El Jadida"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "خميس زمامرة",
+                "en": "Khemis Zemamra",
+                "fr": "Khemis Zemamra"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "واليدية",
+                "en": "Oualidia",
+                "fr": "Oualidia"
+            }
+        },
+        {
+            "region_id": 7,
+            "names": {
+                "ar": "سيدي أحمد",
+                "en": "Sidi Ahmed",
+                "fr": "Sidi Ahmed"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "سيدي علي بن حمدوش",
+                "en": "Sidi Ali Ban Hamdouche",
+                "fr": "Sidi Ali Ban Hamdouche"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "سيدي بنور",
+                "en": "Sidi Bennour",
+                "fr": "Sidi Bennour"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "سيدي بوزيد",
+                "en": "Sidi Bouzid",
+                "fr": "Sidi Bouzid"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "سيدي إسماعيل",
+                "en": "Sidi Smail",
+                "fr": "Sidi Smaïl"
+            }
+        },
+        {
+            "region_id": 4,
+            "names": {
+                "ar": "سيدي علال التازي",
+                "en": "Sidi Allal Tazi",
+                "fr": "Sidi Allal Tazi"
+            }
+        },
+        {
+            "region_id": 4,
+            "names": {
+                "ar": "سيدي قاسم",
+                "en": "Sidi Kacem",
+                "fr": "Sidi Kacem"
+            }
+        },
+        {
+            "region_id": 4,
+            "names": {
+                "ar": "سيدي سليمان",
+                "en": "Sidi Slimane",
+                "fr": "Sidi Slimane"
+            }
+        },
+        {
+            "region_id": 4,
+            "names": {
+                "ar": "سيدي الطيبي",
+                "en": "Sidi Taibi",
+                "fr": "Sidi Taibi"
+            }
+        },
+        {
+            "region_id": 4,
+            "names": {
+                "ar": "سيدي يحيى الغرب",
+                "en": "Sidi Yahya El Gharb",
+                "fr": "Sidi Yahya El Gharb"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "فم زكيد",
+                "en": "Foum Zguid",
+                "fr": "Foum Zguid"
+            }
+        },
+        {
+            "region_id": 7,
+            "names": {
+                "ar": "سيدي المختار",
+                "en": "Sid L'Mokhtar",
+                "fr": "Sid L'Mokhtar"
+            }
+        },
+        {
+            "region_id": 7,
+            "names": {
+                "ar": "سيدي الزوين",
+                "en": "Sid Zouin",
+                "fr": "Sid Zouin"
+            }
+        },
+        {
+            "region_id": 7,
+            "names": {
+                "ar": "سيدي عبد الله غيات",
+                "en": "Sidi Abdallah Ghiat",
+                "fr": "Sidi Abdallah Ghiat"
+            }
+        },
+        {
+            "region_id": 7,
+            "names": {
+                "ar": "سيدي بوعثمان",
+                "en": "Sidi Bou Othmane",
+                "fr": "Sidi Bou Othmane"
+            }
+        },
+        {
+            "region_id": 7,
+            "names": {
+                "ar": "سيدي رحال",
+                "en": "Sidi Rahhal",
+                "fr": "Sidi Rahhal"
+            }
+        },
+        {
+            "region_id": 7,
+            "names": {
+                "ar": null,
+                "en": "Zeubelemok",
+                "fr": "Zeubelemok"
+            }
+        },
+        {
+            "region_id": 3,
+            "names": {
+                "ar": "آيت بوبيدمان",
+                "en": "Ait Boubidmane",
+                "fr": "Aït Boubidmane"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "الرشيدية",
+                "en": "Errachidia",
+                "fr": "Errachidia"
+            }
+        },
+        {
+            "region_id": 3,
+            "names": {
+                "ar": "محايا",
+                "en": "M'haya",
+                "fr": "M'haya"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "مريرت",
+                "en": "M'rirt",
+                "fr": "M'rirt"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "ميدلت",
+                "en": "Midelt",
+                "fr": "Midelt"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "مولاي علي الشريف",
+                "en": "Moulay Ali Cherif",
+                "fr": "Moulay Ali Cherif"
+            }
+        },
+        {
+            "region_id": 3,
+            "names": {
+                "ar": "مولاي إدريس زرهون",
+                "en": "Moulay Idriss Zerhoun",
+                "fr": "Moulay Idriss Zerhoun"
+            }
+        },
+        {
+            "region_id": 3,
+            "names": {
+                "ar": "موساوة",
+                "en": "Moussaoua",
+                "fr": "Moussaoua"
+            }
+        },
+        {
+            "region_id": 3,
+            "names": {
+                "ar": "نزلات بني عمار",
+                "en": "N'Zalat Bni Amar",
+                "fr": "N'Zalat Bni Amar"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "واومنة",
+                "en": "Ouaoumana",
+                "fr": "Ouaoumana"
+            }
+        },
+        {
+            "region_id": 3,
+            "names": {
+                "ar": "سيدي عدي",
+                "en": "Sidi Addi",
+                "fr": "Sidi Addi"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "تيشوت",
+                "en": "Tichoute",
+                "fr": "Tichoute"
+            }
+        },
+        {
+            "region_id": 3,
+            "names": {
+                "ar": "تيزغيت",
+                "en": "Tizguite",
+                "fr": "Tizguite"
+            }
+        },
+        {
+            "region_id": 3,
+            "names": {
+                "ar": "زاوية إفران",
+                "en": "Zaouia d'Ifrane",
+                "fr": "Zaouia d'Ifrane"
+            }
+        },
+        {
+            "region_id": 2,
+            "names": {
+                "ar": "العيون سيدي ملوك",
+                "en": "El Aioun Sidi Mellouk",
+                "fr": "El Aïoun Sidi Mellouk"
+            }
+        },
+        {
+            "region_id": 2,
+            "names": {
+                "ar": "ميدار",
+                "en": "Midar",
+                "fr": "Midar"
+            }
+        },
+        {
+            "region_id": 2,
+            "names": {
+                "ar": "سيدي بوبكر",
+                "en": "Sidi Boubker",
+                "fr": "Sidi Boubker"
+            }
+        },
+        {
+            "region_id": 4,
+            "names": {
+                "ar": "سيدي علال البحراوي",
+                "en": "Sidi Allal El Bahraoui",
+                "fr": "Sidi Allal El Bahraoui"
+            }
+        },
+        {
+            "region_id": 4,
+            "names": {
+                "ar": "سيدي بوكنادل",
+                "en": "Sidi Bouknadel",
+                "fr": "Sidi Bouknadel"
+            }
+        },
+        {
+            "region_id": 4,
+            "names": {
+                "ar": "الصخيرات",
+                "en": "Skhirate",
+                "fr": "Skhirate"
+            }
+        },
+        {
+            "region_id": 4,
+            "names": {
+                "ar": "تيداس",
+                "en": "Tiddas",
+                "fr": "Tiddas"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "بن سرجاو",
+                "en": "Ben Sergao",
+                "fr": "Ben Sergao"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "إدا أوغنديف",
+                "en": "Ida Ougnidif",
+                "fr": "Ida Ougnidif"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "إفري",
+                "en": "Ifri",
+                "fr": "Ifri"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "إغدامن",
+                "en": "Igdamen",
+                "fr": "Igdamen"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "إغيل نومغون",
+                "en": "Ighil n'Oumgoun",
+                "fr": "Ighil n'Oumgoun"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "إيماسين",
+                "en": "Imassine",
+                "fr": "Imassine"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "كلميم الغونة",
+                "en": "Kelaat-M'Gouna",
+                "fr": "Kelaat-M'Gouna"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "لخصاس",
+                "en": "Lakhsass",
+                "fr": "Lakhsass"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "مسمرير",
+                "en": "M'semrir",
+                "fr": "M'semrir"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "ماسة (المغرب)",
+                "en": "Massa",
+                "fr": "Massa"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "ميغوس",
+                "en": "Megousse",
+                "fr": "Megousse"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "الصرغين",
+                "en": "Sarghine",
+                "fr": "Sarghine"
+            }
+        },
+        {
+            "region_id": 10,
+            "names": {
+                "ar": "سيدي إفني",
+                "en": "Sidi Ifni",
+                "fr": "Sidi Ifni"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "تابونت",
+                "en": "Tabounte",
+                "fr": "Tabounte"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "تاغزوت",
+                "en": "Taghzout",
+                "fr": "Taghzout"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "تاكزن",
+                "en": "Tagzen",
+                "fr": "Tagzen"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "تمراغت",
+                "en": "Tamraght",
+                "fr": "Tamraght"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "تانومريت نكوب زاكورا",
+                "en": "Tanoumrite Nkob Zagora",
+                "fr": "Tanoumrite Nkob Zagora"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "تاوريرت آيت زغار",
+                "en": "Taourirt ait zaghar",
+                "fr": "Taourirt ait zaghar"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "تارودانت",
+                "en": "Taroudannt",
+                "fr": "Taroudannt"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "تمسية",
+                "en": "Temsia",
+                "fr": "Temsia"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "تيفنيت",
+                "en": "Tifnit",
+                "fr": "Tifnit"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "تسغدال",
+                "en": "Tisgdal",
+                "fr": "Tisgdal"
+            }
+        },
+        {
+            "region_id": 9,
+            "names": {
+                "ar": "تيزنيت",
+                "en": "Tiznit",
+                "fr": "Tiznit"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "توندوت",
+                "en": "Toundoute",
+                "fr": "Toundoute"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "زاكورة",
+                "en": "Zagora",
+                "fr": "Zagora"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "أفورار",
+                "en": "Afourar",
+                "fr": "Afourar"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "أغبالة",
+                "en": "Aghbala",
+                "fr": "Aghbala"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "آيت ماجدن",
+                "en": "Ait Majden",
+                "fr": "Aït Majden"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "بني عياط",
+                "en": "Beni Ayat",
+                "fr": "Beni Ayat"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "بن الويدان",
+                "en": "Bin elouidane",
+                "fr": "Bin elouidane"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "دار أولاد زيدوح",
+                "en": "Dar Oulad Zidouh",
+                "fr": "Dar Oulad Zidouh"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "ديمنات",
+                "en": "Demnate",
+                "fr": "Demnate"
+            }
+        },
+        {
+            "region_id": 8,
+            "names": {
+                "ar": "الدرعة",
+                "en": "Dra'a",
+                "fr": "Dra'a"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "أولاد عياد",
+                "en": "Oulad Ayad",
+                "fr": "Oulad Ayad"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "أولاد امبارك",
+                "en": "Oulad M'Barek",
+                "fr": "Oulad M'Barek"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "أولاد يعيش",
+                "en": "Oulad Yaich",
+                "fr": "Oulad Yaich"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "سيدي جابر",
+                "en": "Sidi Jaber",
+                "fr": "Sidi Jaber"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "سوق سبت أولاد نمة",
+                "en": "Souk Sebt Oulad Nemma",
+                "fr": "Souk Sebt Oulad Nemma"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "أكشور",
+                "en": "Akchour",
+                "fr": "Akchour"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "الفنيدق",
+                "en": "Fnideq",
+                "fr": "Fnideq"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "الغزناية",
+                "en": "Gueznaia",
+                "fr": "Gueznaia"
+            }
+        },
+        {
+            "region_id": 3,
+            "names": {
+                "ar": "الكارية",
+                "en": "Karia",
+                "fr": "Karia"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "المضيق",
+                "en": "M'diq",
+                "fr": "M'diq"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "مرتيل",
+                "en": "Martil",
+                "fr": "Martil"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "واد لاو",
+                "en": "Oued Laou",
+                "fr": "Oued Laou"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "واد رمل",
+                "en": "Oued Rmel",
+                "fr": "Oued Rmel"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "وزان",
+                "en": "Ouazzane",
+                "fr": "Ouazzane"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "بوانت سيريس",
+                "en": "Point Cires",
+                "fr": "Point Cires"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "سيدي اليماني",
+                "en": "Sidi Lyamani",
+                "fr": "Sidi Lyamani"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "سيدي محمد بن عبد الله الريسوني",
+                "en": "Sidi Mohamed ben Abdallah el-Raisuni",
+                "fr": "Sidi Mohamed ben Abdallah el-Raisuni"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "زينات",
+                "en": "Zinat",
+                "fr": "Zinat"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "آيت هشام",
+                "en": "Ait Hichem",
+                "fr": "Aït Hichem"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "إناهن",
+                "en": "Inahnahen",
+                "fr": "Inahnahen"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "إيساكوين (كتامة)",
+                "en": "Issaguen (Ketama)",
+                "fr": "Issaguen (Ketama)"
+            }
+        },
+        {
+            "region_id": 6,
+            "names": {
+                "ar": "كرية (الجديدة)",
+                "en": "Karia (El Jadida)",
+                "fr": "Karia (El Jadida)"
+            }
+        },
+        {
+            "region_id": 3,
+            "names": {
+                "ar": "وادي أمليل",
+                "en": "Oued Amlil",
+                "fr": "Oued Amlil"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "تالة تازغوات",
+                "en": "Tala Tazegwaght",
+                "fr": "Tala Tazegwaght"
+            }
+        },
+        {
+            "region_id": 3,
+            "names": {
+                "ar": "تيزي وسلي",
+                "en": "Tizi Ouasli",
+                "fr": "Tizi Ouasli"
+            }
+        },
+        {
+            "region_id": 12,
+            "names": {
+                "ar": "أوسرد",
+                "en": "Awsard",
+                "fr": "Awsard"
+            }
+        },
+        {
+            "region_id": 12,
+            "names": {
+                "ar": "واد الذهب",
+                "en": "Oued-Eddahab",
+                "fr": "Oued-Eddahab"
+            }
+        },
+        {
+            "region_id": 1,
+            "names": {
+                "ar": "ستيهات",
+                "en": "Stehat",
+                "fr": "Stehat"
+            }
+        },
+        {
+            "region_id": 5,
+            "names": {
+                "ar": "آيت عطاب",
+                "en": "Ait Attab",
+                "fr": "Aït Attab"
+            }
+        }
+    ]
+}
