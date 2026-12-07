@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
+    <link rel="stylesheet" href="./style/style.css">
     <link rel="icon" type="image/png" href="./assets/icon.png">
     <script type="importmap">{"imports": {"axios": "https://cdn.jsdelivr.net/npm/axios@1.7.9/+esm"}}</script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -41,111 +43,145 @@
                     <span>Valeur de l'inventaire</span>
                     <span id="money" class="text-2xl font-bold"> </span>
                 </div>
-                <div class="flex flex-col p-4 bg-white rounded shadow">
-                    <span>En stock critique </span>
+
+                <div class="flex flex-col md:flex-row md:justify-around p-4 bg-white rounded shadow">
+                 <div class="flex flex-col gap-2 " >
+                       <span>En stock critique </span>
                     <span id="critique" class="text-2xl font-bold text-red-600"></span>
+                 </div>
+                 <div class=" hidden flex flex-col gap-2 justufy-start items-start" >
+                       <span class="text-red-600 ">out of stock ‼️ </span>
+                    <span id="out_of_stock" class="text-2xl font-bold text-red-600"></span>
+                 </div>
                 </div>
             </section>
         </section>
 
-            <section id="meteo" class="m-6 p-4 bg-white rounded shadow">
+        <section id="meteo" class="grid grid-cols-1 md:grid-cols-2 p-4 bg-white gap-4 rounded shadow ">
+            <section class="flex flex-col gap-2">
+               
+                <div class="container " style="display:none;">
+                    <div class="cloud front">
+                        <span class="left-front"></span>
+                        <span class="right-front"></span>
+                    </div>
+                    <span class="sun sunshine"></span>
+                    <span class="sun"></span>
+                    <div class="cloud back">
+                        <span class="left-back"></span>
+                        <span class="right-back"></span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold">Berkane, Maroc</h4>
+                    <span class="text-sm text-gray-500">Partiellement nuageux</span>
+                </div>
+                <div class="grid grid-cols-2   gap-4 mt-2">
+                    <div class="flex flex-col h-20 p-3 bg-[#DDE3CF] rounded">
+                        <span class="meteo_txt">Température</span>
+                        <span id="temp" class="meteo_txt font-bold"></span>
+                    </div>
+                    <div class="flex flex-col h-20 p-3 bg-[#DDE3CF] rounded">
+                        <span class="meteo_txt"> Vent</span>
+                        <span id="wind" class="meteo_txt font-bold"></span>
+                    </div>
+                    <div class="flex flex-col h-20 bg-[#DDE3CF] p-3  rounded">
+                        <span class="meteo_txt">Précipitations</span>
+                        <span id="PRECIPITATION" class="meteo_txt font-bold"> </span>
+                    </div>
+                    <div class="flex flex-col h-20 p-3 bg-[#DDE3CF] rounded">
+                        <span class="meteo_txt">Risque de pluie</span>
+                        <span id="rain" class="meteo_txt font-bold"></span>
+                    </div>
+                </div>
+            </section>
             <section class="mb-4">
                 <h3 class="text-xl font-bold mb-2">Météo de la pépinière</h3>
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-sm text-gray-500">Choisissez une ville proposée ou saisissez-en une autre.</span>
-                    <label>
-                        <select name="city" id="city_select">
-                            <option value="current">current</option>
-                        </select>
-                    </label>
-                    <button class="bg-green-700 text-white rounded px-4 py-2">Afficher</button>
-                </div>
-            </section>
-            <section>
-                <h4 class="font-bold">Berkane, Maroc</h4>
-                <span class="text-sm text-gray-500">Partiellement nuageux</span>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  gap-4 mt-2">
-                    <div class="flex flex-col p-3 bg-green-100 rounded">
-                        <span>Température</span>
-                        <span id="temp" class="font-bold"></span>
-                    </div>
-                    <div class="flex flex-col p-3 bg-green-100 rounded">
-                        <span>Vent</span>
-                        <span id="wind" class="font-bold"></span>
-                    </div>
-                    <div class="flex flex-col p-3 bg-green-100 rounded">
-                        <span>Précipitations</span>
-                        <span id="PRECIPITATION" class="font-bold"> </span>
-                    </div>
-                    <div class="flex flex-col p-3 bg-green-100 rounded">
-                        <span>Risque de pluie</span>
-                        <span id="rain" class="font-bold"></span>
+                <div class="flex flex-wrap h-full items-center gap-2 justify-between">
+                    <div class=" pt-auto flex flex-col">
+                        <span class="text-sm text-gray-500">Choisissez une ville proposée ou saisissez-en une
+                            autre.</span>
+                        <label>
+                            <select name="city" id="city_select"
+                                class="h-10 border-gray-300 border-3 rounded-md w-full my-2">
+                                <option  value="current" selected>current</option>
+                            </select>
+                        </label>
+                        <button class="bg-green-700 text-white rounded px-4 py-2">Afficher</button>
                     </div>
                 </div>
             </section>
         </section>
 
-       
+
 
         <section id="inventaire">
             <h3 class="text-xl font-bold mb-2">Inventaire</h3>
-                <button id="reset_filter" class="bg-lime-400 w-max px-6 py-2 rounded-md">reset filter</button>
+            <button id="reset_filter" class="bg-lime-400 w-max px-6 py-2 rounded-md">reset filter</button>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                 <label class="flex flex-col">Rechercher
-                    <input id="search_input" type="text" placeholder="search" class="bg-white border border-gray-300 rounded p-2">
+                    <input id="search_input" type="text" placeholder="search"
+                        class="bg-white border border-gray-300 rounded mt-2 border-3 border-gray-300 p-2">
                 </label>
                 <label class="flex flex-col">Catégorie
-                    <select  name="categorie" id="categorie" class="bg-white border border-gray-300 rounded p-2">
-                        <option value="" selected >Toutes les catégories</option>
+                    <select name="categorie" id="categorie"class="h-10 border-gray-300 border-3 rounded-md w-full my-2">
+                        <option value="" selected>Toutes les catégories</option>
                     </select>
                 </label>
                 <label class="flex flex-col">sort by
-                    <select name="tri" id="tri" class="bg-white border border-gray-300 rounded p-2">
-                        <option>All</option>
-                        <option>Prix décroissant</option>
-                        <option>Prix croissant</option>
+                    <select name="tri" id="tri"class="h-10 border-gray-300 border-3 rounded-md w-full my-2">
+                        <option value="Toutes">Toutes</option>
+                        <option value="Prix décroissant">Prix décroissant</option>
+                        <option value="Prix croissant">Prix croissant</option>
+                        <option value="a_z">a_z</option>
+                        <option value="z_a">z_a</option>
+                        <option value="most">most available</option>
+                        <option value="least">least available</option>
                     </select>
                 </label>
             </div>
-            <div class="felx justify-center w-full m-4" >
+            <div class="felx justify-center w-full m-4">
                 <button class="bg-green-700 text-white rounded px-4 py-2" id="new_plant">new plant</button>
             </div>
             <section id="plants_erea" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
 
             </section>
         </section>
-         <section id="wizard" class="fixed hidden flex flex-col px-10 py-20 justify-center items-center inset-0 z-50 w-screen h-screen backdrop-blur-sm">
+        <section id="wizard"
+            class="fixed hidden flex flex-col px-10 py-20 justify-center items-center inset-0 z-50 w-screen h-screen backdrop-blur-sm">
 
-            <div id="task_add" class="w-full h-full bg-lime-600 flex flex-col py-5 px-4 rounded-md h-max">
-                
-                <form id="add_modif_form" action="" class="h-full flex rounded-md flex-col gap-4 bg-white p-6">
+            <div id="task_add" class="w-full h-full bg-lime-600 flex flex-col py-2 px-2 rounded-lg h-max">
+
+                <form id="add_modif_form" action="" class="h-[70vh] overflow-y-auto  md:h-full  flex rounded-md flex-col gap-4 bg-white p-6">
                     <input id="hidden_id" type="text" class="hidden">
                     <label class="flex flex-col gap-1 text-sm text-gray-700">
                         Commun name
                         <input type="text" id="Commun" name="name" placeholder="Commun name" required
                             class="w-full rounded border border-gray-300 px-3 py-2">
                     </label>
-                     <label class="flex flex-col gap-1 text-sm text-gray-700">
+                    <label class="flex flex-col gap-1 text-sm text-gray-700">
                         Scientific Name
-                        <input type="text" id="scientific_add" name="scientificName" placeholder=" Scientific Name" required
-                            class="w-full rounded border border-gray-300 px-3 py-2">
+                        <input type="text" id="scientific_add" name="scientificName" placeholder=" Scientific Name"
+                            required class="w-full rounded border border-gray-300 px-3 py-2">
                     </label>
-                    
 
-                    <div class="grid grid-cols-2 gap-4">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <label class="flex flex-col gap-1 text-sm text-gray-700">
                             Category
-                            <select id="categorie_add" name="category" class="w-full rounded border border-gray-300 px-3 py-2">
-                               
-                               
+                            <select id="categorie_add" name="category"
+                                class="w-full rounded border border-gray-300 px-3 py-2">
+
+
                             </select>
                         </label>
-                         <label class="flex flex-col gap-1 text-sm text-gray-700">
+                        <label class="flex flex-col gap-1 text-sm text-gray-700">
                             watering
-                            <select id="wateringe_add" name="watering" class="w-full rounded border border-gray-300 px-3 py-2">
-                               
-                               
+                            <select id="wateringe_add" name="watering"
+                                class="w-full rounded border border-gray-300 px-3 py-2">
+
+
                             </select>
                         </label>
 
@@ -153,36 +189,43 @@
                             Exposition
                             <select id="exposition_add" name="exposition"
                                 class="w-full rounded border border-gray-300 px-3 py-2">
-                               
+
 
                             </select>
                         </label>
-                             <label class="flex flex-col gap-1 text-sm text-gray-700">
+                        <label class="flex flex-col gap-1 text-sm text-gray-700">
                             Quantity
-                           <input type="number" name="quantity" id="Quantity"class="w-full rounded border border-gray-300 px-3 py-2">
-                           
-                        </label>     
+                            <input type="number" name="quantity" id="Quantity"
+                                class="w-full rounded border border-gray-300 px-3 py-2">
+
+                        </label>
                         <label class="flex flex-col gap-1 text-sm text-gray-700">
                             Price (DH)
-                            <input step="0.01" type="number" name="price" id="price" class="w-full rounded border border-gray-300 px-3 py-2">
+                            <input step="0.01" type="number" name="price" id="price"
+                                class="w-full rounded border border-gray-300 px-3 py-2">
                         </label>
                     </div>
 
-                    <label >URL of the image
-                        <input type="url" name="image"  id="img_url" placeholder="https://..." class="w-full rounded border border-gray-300 px-3 py-2">
+                    <label>URL of the image
+                        <input type="url" name="image" id="img_url" placeholder="https://..."
+                            class="w-full rounded border border-gray-300 px-3 py-2">
                     </label>
 
                     <div class="flex items-center justify-center gap-2 pt-4">
-                    <button type="button"  class="out  bg-red-500 hover:bg-red-700 py-2 px-3 rounded-sm text-purple-100 ">cancle</button>
-                    <button id="add" value="add" class="mt-auto  w-full rounded bg-gray-800 py-2 text-white">Save</button>
-                    <button id="modif" value="modif" class="mt-auto hidden w-full rounded bg-gray-800 py-2 text-white">modifier</button>
-             
+                        <button type="button"
+                            class="out  bg-red-500 hover:bg-red-700 py-2 px-3 rounded-sm text-purple-100 ">cancle</button>
+                        <button id="add" value="add"
+                            class="mt-auto  w-full rounded bg-gray-800 py-2 text-white">Save</button>
+                        <button id="modif" value="modif"
+                            class="mt-auto hidden w-full rounded bg-gray-800 py-2 text-white">modifier</button>
+
                     </div>
                 </form>
 
             </div>
-           
+
         </section>
     </main>
 </body>
+
 </html>

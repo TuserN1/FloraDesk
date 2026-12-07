@@ -11,6 +11,8 @@ export async function loading_plants() {
         localStorage.setItem('plants', JSON.stringify(plants))
     }
 }
+
+
 export async function cityData(){
          const data = await axios.get("./data/citys.json")
     const citys = data.data.meteoData
@@ -30,13 +32,18 @@ export function plants_storage_handeler(plants_change) {
 
 
 
+
+
+
+
+
+
+
 export async function geo_api_ByName(object_city){
     const url =new URL('https://geocoding-api.open-meteo.com/v1/search?')
     url.search = new URLSearchParams(object_city).toString()
     
     const geo_data = await axios.get(url.toString())
-    console.log(geo_data);
-    console.log(geo_data.data.results);
 
     const geo={current: 'temperature_2m,wind_speed_10m,precipitation,rain'}
     if (geo_data.data.results){
@@ -62,4 +69,15 @@ export async function MeteoApi(geo){
     
 
 }
+export async function CurentMeteoApi(){
+     window.navigator.geolocation.getCurrentPosition( 
+    (position) => {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+      return latitude, longitude
+    
+    });
+    
 
+}
+CurentMeteoApi()
