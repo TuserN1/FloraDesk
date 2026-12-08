@@ -58,7 +58,7 @@ export async function geo_api_ByName(object_city){
         wither_DISPLAY.style.display='block'
         wither_loader.style.display = 'none'
     }
-      return MeteoApi(geo)
+      return meteoApi(geo)
     }catch(error){
         Swal.fire({
             icon: "error",
@@ -74,7 +74,7 @@ export async function geo_api_ByName(object_city){
 }
 
 
-export async function MeteoApi(geo){
+export async function meteoApi(geo){
     
     
     try{ const url =new URL('https://api.open-meteo.com/v1/forecast?')
@@ -93,7 +93,7 @@ export async function MeteoApi(geo){
     
 
 }
-export async function CurentMeteoApi(){
+export async function CurentmeteoApi(){
      window.navigator.geolocation.getCurrentPosition( 
     (position) => {
       const latitude = position.coords.latitude;
@@ -106,4 +106,4 @@ export async function CurentMeteoApi(){
     
 
 }
-CurentMeteoApi()
+CurentmeteoApi()
