@@ -179,18 +179,51 @@ plants_creation()
 
 
 
-function addCityOptions() {
-    const citys = JSON.parse(localStorage.getItem('citys'))
-    citys.forEach(city => {
-        const option = document.createElement('option')
-        option.textContent = city.names.en
-        option.value = city.names.en
-        cityHolder.append(option)
+
+
+
+// delete function
+
+function deletePlant(plantID) {
+    const DeletePlantId = plants.findIndex((element) => {
+        if (element.id == plantID) {
+            return element
+
+        }
+    })
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
+
+
+
+    }).then((result) => {
+
+
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: "Deleted!",
+                text: "Your file has been deleted.",
+                icon: "success"
+
+            }
+
+
+            )
+            plants.splice(DeletePlantId, 1)
+            data_loader.plants_storage_handeler(plants)
+
+        };
 
     });
 
-
 }
+
 
 
 
@@ -215,52 +248,7 @@ cancleBtn.addEventListener('click', () => {
 })
 
 
-
-function form_choices() {
-    const catégories = [];
-    const expositions = [];
-    const waterings = [];
-    const formCategory = document.querySelector('#categorie_add')
-    formCategory.textcontent = ""
-    const filterCategory = document.querySelector('#categorie')
-    filterCategory.textcontent = ""
-    const formExposition = document.querySelector('#exposition_add')
-    formExposition.textContent = ""
-    const formWatering = document.querySelector('#wateringe_add')
-    formWatering.textcontent = ""
-    plants.forEach((element) => {
-        if (!catégories.includes(element.category)) {
-            catégories.push(element.category)
-            const category1 = document.createElement('option')
-            const category2 = document.createElement('option')
-            category1.textContent = element.category
-            category2.textContent = element.category
-            formCategory.append(category1)
-            filterCategory.append(category2)
-
-        }
-
-        if (!expositions.includes(element.exposition)) {
-            expositions.push(element.exposition)
-            const exposition = document.createElement('option')
-            exposition.textContent = element.exposition
-            formExposition.append(exposition)
-        }
-
-        if (!waterings.includes(element.watering)) {
-            waterings.push(element.watering)
-            const watering = document.createElement('option')
-            watering.textContent = element.watering
-            formWatering.append(watering)
-        }
-
-    });
-}
-
-
-
-
-
+//form function
 
 addModifForm.addEventListener('submit', (event) => {
     event.preventDefault()
@@ -301,6 +289,7 @@ addModifForm.addEventListener('submit', (event) => {
     }
 
 })
+
 
 
 
@@ -378,10 +367,11 @@ function validation(event) {
 
 
 }
-// function form_validation(formData){
 
 
-// };
+
+//creat the object of plant and add
+
 function add_plants(formData) {
     const add_plant = { ...plantsTemplate }
 
@@ -440,6 +430,70 @@ function modif_plant(object_index, plant_object) {
 
 
 
+
+
+function addCityOptions() {
+    const citys = JSON.parse(localStorage.getItem('citys'))
+    citys.forEach(city => {
+        const option = document.createElement('option')
+        option.textContent = city.names.en
+        option.value = city.names.en
+        cityHolder.append(option)
+
+    });
+
+
+}
+
+
+
+
+function form_choices() {
+    const catégories = [];
+    const expositions = [];
+    const waterings = [];
+    const formCategory = document.querySelector('#categorie_add')
+    formCategory.textcontent = ""
+    const filterCategory = document.querySelector('#categorie')
+    filterCategory.textcontent = ""
+    const formExposition = document.querySelector('#exposition_add')
+    formExposition.textContent = ""
+    const formWatering = document.querySelector('#wateringe_add')
+    formWatering.textcontent = ""
+    plants.forEach((element) => {
+        if (!catégories.includes(element.category)) {
+            catégories.push(element.category)
+            const category1 = document.createElement('option')
+            const category2 = document.createElement('option')
+            category1.textContent = element.category
+            category2.textContent = element.category
+            formCategory.append(category1)
+            filterCategory.append(category2)
+
+        }
+
+        if (!expositions.includes(element.exposition)) {
+            expositions.push(element.exposition)
+            const exposition = document.createElement('option')
+            exposition.textContent = element.exposition
+            formExposition.append(exposition)
+        }
+
+        if (!waterings.includes(element.watering)) {
+            waterings.push(element.watering)
+            const watering = document.createElement('option')
+            watering.textContent = element.watering
+            formWatering.append(watering)
+        }
+
+    });
+}
+
+
+
+
+
+
 // dashboard control et affichage des calcule
 function kpi_manager(plants) {
     let total_value = 0;
@@ -488,47 +542,6 @@ function kpi_manager(plants) {
 
 
 
-
-
-function deletePlant(plantID) {
-    const DeletePlantId = plants.findIndex((element) => {
-        if (element.id == plantID) {
-            return element
-
-        }
-    })
-    Swal.fire({
-        title: "Are you sure?",
-        text: "You won't be able to revert this!",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Yes, delete it!"
-
-
-
-    }).then((result) => {
-
-
-        if (result.isConfirmed) {
-            Swal.fire({
-                title: "Deleted!",
-                text: "Your file has been deleted.",
-                icon: "success"
-
-            }
-
-
-            )
-            plants.splice(DeletePlantId, 1)
-            data_loader.plants_storage_handeler(plants)
-
-        };
-
-    });
-
-}
 filterInputCategory.addEventListener('change', () => {
     filter.category =filterInputCategory.value
     Filltering_plants(filter, plants)
