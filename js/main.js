@@ -4,23 +4,23 @@ import * as data_loader from "./data.js";
 
 
 const plants = JSON.parse(localStorage.getItem('plants'))
-const CITY_HOLDER = document.querySelector('#city_select')
-const FORM_MODIF_BTN = document.querySelector('#modif')
-const FORM_SAVE_BTN = document.querySelector("#add")
-const ADD_MODIF_FORM = document.querySelector('#add_modif_form')
-const ADD_BTN = document.querySelector('#new_plant')
-const CANCLE_BTN = document.querySelector('.out')
-const FILTER_INPUT_SEARCH = document.querySelector('#search_input')
-const FILTER_INPUT_CATEGORY = document.querySelector('#categorie')
-const SORTING_INPUT = document.querySelector('#tri')
-const RESET_FILTER = document.querySelector('#reset_filter')
-const cretique_counter = document.querySelector('#critique')
-const OUT_OF_STOCK_COUNTER = document.querySelector('#out_of_stock')
+const cityHolder = document.querySelector('#city_select')
+const formModifBtn = document.querySelector('#modif')
+const formSaveBtn = document.querySelector("#add")
+const addModifForm = document.querySelector('#add_modif_form')
+const addBtn = document.querySelector('#new_plant')
+const cancleBtn = document.querySelector('.out')
+const filterInputSearch = document.querySelector('#search_input')
+const filterInputCategory = document.querySelector('#categorie')
+const sortingInput = document.querySelector('#tri')
+const resetFilter = document.querySelector('#reset_filter')
+const cretiqueCounter = document.querySelector('#critique')
+const outOfStockCounter = document.querySelector('#out_of_stock')
 
 
 
 const filter = {}
-const PLANT_TEMPLATE = {
+const plantsTemplate = {
 
     id: null,
     name: null,
@@ -48,59 +48,59 @@ export function plants_creation(plants_data = plants) {
 
 
 
-    const plants_erea = document.querySelector('#plants_erea')
-    plants_erea.textContent = ""
+    const plantsErea = document.querySelector('#plants_erea')
+    plantsErea.textContent = ""
     plants_data.forEach(element => {
 
 
 
-        const plant_holder = document.createElement('div')
-        const plant_buttons = document.createElement('div')
-        const edit_button = document.createElement('button')
-        const delete_button = document.createElement('button')
-        const plant_image = document.createElement('img')
-        const plant_content = document.createElement('div')
-        const CRETIC_BANER = document.createElement('span')
-        const plant_name = document.createElement('h4')
-        const plant_science = document.createElement('span')
-        const plant_catégory = document.createElement('span')
-        const plant_contity = document.createElement('span')
-        const plant_price = document.createElement('span')
+        const plantHolder = document.createElement('div')
+        const plantButtons = document.createElement('div')
+        const editButton = document.createElement('button')
+        const deleteButton = document.createElement('button')
+        const plantImage = document.createElement('img')
+        const plantContent = document.createElement('div')
+        const creticBanner = document.createElement('span')
+        const plantName = document.createElement('h4')
+        const plantScience = document.createElement('span')
+        const plantCatégory = document.createElement('span')
+        const plantQuantity = document.createElement('span')
+        const plantPrice = document.createElement('span')
 
 
-        plant_holder.classList.add('bg-white', 'rounded-md', 'shadow', 'p-3')
-        plant_buttons.classList.add('flex', 'justify-between', 'w-full', 'mb-2', 'px-1', 'h-8')
-        edit_button.classList.add('border', 'rounded-md', 'px-2','text-xs', 'bg-gray-100', 'hover:bg-gray-300')
-        delete_button.classList.add('shadow-2xl', 'rounded', 'px-2', 'bg-red-100', 'hover:bg-red-300')
-        plant_image.classList.add('w-full', 'h-45', 'rounded-xl', 'object-cover')
-        plant_content.classList.add('flex', 'flex-col', 'mt-2', 'p-2')
-        plant_name.classList.add('text-2xl', 'font-medium', 'text-heading', 'font-extrabold', 'pb-2')
+        plantHolder.classList.add('bg-white', 'rounded-md', 'shadow', 'p-3')
+        plantButtons.classList.add('flex', 'justify-between', 'w-full', 'mb-2', 'px-1', 'h-8')
+        editButton.classList.add('border', 'rounded-md', 'px-2','text-xs', 'bg-gray-100', 'hover:bg-gray-300')
+        deleteButton.classList.add('shadow-2xl', 'rounded', 'px-2', 'bg-red-100', 'hover:bg-red-300')
+        plantImage.classList.add('w-full', 'h-45', 'rounded-xl', 'object-cover')
+        plantContent.classList.add('flex', 'flex-col', 'mt-2', 'p-2')
+        plantName.classList.add('text-2xl', 'font-medium', 'text-heading', 'font-extrabold', 'pb-2')
 
-        edit_button.textContent = 'Modifier'
-        edit_button.id = "plant_edit"
-        edit_button.dataset.id = element.id
-        edit_button.value = "edit"
-        delete_button.textContent = 'X'
-        delete_button.id = "plant_delete"
-        delete_button.value = "delete"
-        delete_button.dataset.id = element.id
-        plant_image.src = element.image
-        plant_image.alt = element.name
-        plant_name.textContent = element.name
-        plant_science.textContent = element.scientificName
-        plant_catégory.textContent = element.category
-        plant_contity.textContent = `Stock : ${element.quantity}`
-        plant_price.textContent = `${element.price} DH`
+        editButton.textContent = 'Modifier'
+        editButton.id = "plant_edit"
+        editButton.dataset.id = element.id
+        editButton.value = "edit"
+        deleteButton.textContent = 'X'
+        deleteButton.id = "plant_delete"
+        deleteButton.value = "delete"
+        deleteButton.dataset.id = element.id
+        plantImage.src = element.image
+        plantImage.alt = element.name
+        plantName.textContent = element.name
+        plantScience.textContent = element.scientificName
+        plantCatégory.textContent = element.category
+        plantQuantity.textContent = `Stock : ${element.quantity}`
+        plantPrice.textContent = `${element.price} DH`
 
         if (element.quantity <= 5) {
-            plant_contity.classList.add('text-red-600')
-            CRETIC_BANER.classList.add('bg-red-300', 'w-full','md:text-xs', 'rounded-md', 'flex', 'items-center', 'justify-center', 'mx-2')
+            plantQuantity.classList.add('text-red-600')
+            creticBanner.classList.add('bg-red-300', 'w-full','md:text-xs', 'rounded-md', 'flex', 'items-center', 'justify-center', 'mx-2')
             if (element.quantity == 0) {
-                CRETIC_BANER.textContent = "out of stock"
+                creticBanner.textContent = "out of stock"
 
 
             } else {
-                CRETIC_BANER.textContent = "Stock critique"
+                creticBanner.textContent = "Stock critique"
 
             }
 
@@ -109,65 +109,65 @@ export function plants_creation(plants_data = plants) {
 
         }
 
-        plants_erea.append(plant_holder)
-        plant_holder.append(plant_buttons, plant_image, plant_content)
-        plant_buttons.append(edit_button, CRETIC_BANER, delete_button)
-        plant_content.append(plant_name, plant_science, plant_catégory, plant_contity, plant_price)
+        plantsErea.append(plantHolder)
+        plantHolder.append(plantButtons, plantImage, plantContent)
+        plantButtons.append(editButton, creticBanner, deleteButton)
+        plantContent.append(plantName, plantScience, plantCatégory, plantQuantity, plantPrice)
 
 
     });
 
 
-
-    plants_erea.addEventListener('click', (event) => {
-        const clicked_btn = event.target.closest('button')
-        if (clicked_btn.value == "edit") {
+    //add delete buttons
+    plantsErea.addEventListener('click', (event) => {
+        const clickedBtn = event.target.closest('button')
+        if (clickedBtn.value == "edit") {
             const wizard = document.querySelector('#wizard')
             wizard.classList.toggle('hidden')
-            const id = clicked_btn.dataset.id
+            const id = clickedBtn.dataset.id
             const plant = plants_data.find((e) => { return e.id == id })
 
 
-            const FORM_MODIF_BTN = document.querySelector('#modif')
-            const FORM_SAVE_BTN = document.querySelector("#add")
-            FORM_SAVE_BTN.classList.add('hidden')
-            FORM_MODIF_BTN.classList.remove('hidden')
+            const formModifBtn = document.querySelector('#modif')
+            const formSaveBtn = document.querySelector("#add")
+            formSaveBtn.classList.add('hidden')
+            formModifBtn.classList.remove('hidden')
 
-            const ID_HIDDEN_INPUT = document.querySelector('#hidden_id')
-            ID_HIDDEN_INPUT.value = plant.id
+            const idHiddenInput = document.querySelector('#hidden_id')
+            idHiddenInput.value = plant.id
 
-            const COMMUN_NAME = document.querySelector('#Commun')
-            COMMUN_NAME.value = plant.name
-            COMMUN_NAME.setAttribute('readonly', 'true')
+            const communName = document.querySelector('#Commun')
+            communName.value = plant.name
+            communName.setAttribute('readonly', 'true')
 
 
-            const SCIENTIFIC_NAME = document.querySelector('#scientific_add')
-            SCIENTIFIC_NAME.value = plant.scientificName
-            SCIENTIFIC_NAME.setAttribute('readonly', 'true')
+            const scientificName = document.querySelector('#scientific_add')
+            scientificName.value = plant.scientificName
+            scientificName.setAttribute('readonly', 'true')
 
 
             document.querySelector('#categorie_add').value = plant.category
 
 
-            const PLANT_WATERING = document.querySelector('#wateringe_add')
-            PLANT_WATERING.ariaPlaceholder = plant.watering
-            PLANT_WATERING.setAttribute('readonly', 'true')
+            const plantWatering = document.querySelector('#wateringe_add')
+            plantWatering.ariaPlaceholder = plant.watering
+            plantWatering.setAttribute('readonly', 'true')
 
 
-            const PLANT_EXPOSITION = document.querySelector('#exposition_add')
-            PLANT_EXPOSITION.value = plant.exposition
-            PLANT_EXPOSITION.setAttribute('readonly', 'true')
+            const plantExposition = document.querySelector('#exposition_add')
+            plantExposition.value = plant.exposition
+            plantExposition.setAttribute('readonly', 'true')
 
             document.querySelector('#Quantity').value = plant.quantity
 
             document.querySelector('#price').value = plant.price
 
-            const PLANT_IMAGE = document.querySelector('#img_url')
-            PLANT_IMAGE.value = plant.image
-            PLANT_IMAGE.setAttribute('readonly', 'true')
+            const plantImage = document.querySelector('#img_url')
+            plantImage.value = plant.image
+            plantImage.setAttribute('readonly', 'true')
 
         } else {
-            const plantID = clicked_btn.dataset.id
+            const plantID = clickedBtn.dataset.id
             deletePlant(plantID)
         }
 
@@ -185,7 +185,7 @@ function addCityOptions() {
         const option = document.createElement('option')
         option.textContent = city.names.en
         option.value = city.names.en
-        CITY_HOLDER.append(option)
+        cityHolder.append(option)
 
     });
 
@@ -195,21 +195,22 @@ function addCityOptions() {
 
 
 
-ADD_BTN.addEventListener('click', () => {
+
+addBtn.addEventListener('click', () => {
     const wizard = document.querySelector('#wizard')
     wizard.classList.toggle('hidden')
-    FORM_MODIF_BTN.classList.add('hidden')
-    FORM_SAVE_BTN.classList.remove('hidden')
+    formModifBtn.classList.add('hidden')
+    formSaveBtn.classList.remove('hidden')
     document.querySelector('#Commun').removeAttribute('readonly', 'true')
     document.querySelector('#scientific_add').removeAttribute('readonly', 'true')
     document.querySelector('#img_url').removeAttribute('readonly', 'true')
 
 })
 
-CANCLE_BTN.addEventListener('click', () => {
+cancleBtn.addEventListener('click', () => {
     const wizard = document.querySelector('#wizard')
     wizard.classList.toggle('hidden')
-    ADD_MODIF_FORM.reset()
+    addModifForm.reset()
 
 })
 
@@ -219,14 +220,14 @@ function form_choices() {
     const catégories = [];
     const expositions = [];
     const waterings = [];
-    const form_category = document.querySelector('#categorie_add')
-    form_category.textcontent = ""
-    const filter_category = document.querySelector('#categorie')
-    filter_category.textcontent = ""
-    const form_exposition = document.querySelector('#exposition_add')
-    form_exposition.textContent = ""
-    const form_watering = document.querySelector('#wateringe_add')
-    form_watering.textcontent = ""
+    const formCategory = document.querySelector('#categorie_add')
+    formCategory.textcontent = ""
+    const filterCategory = document.querySelector('#categorie')
+    filterCategory.textcontent = ""
+    const formExposition = document.querySelector('#exposition_add')
+    formExposition.textContent = ""
+    const formWatering = document.querySelector('#wateringe_add')
+    formWatering.textcontent = ""
     plants.forEach((element) => {
         if (!catégories.includes(element.category)) {
             catégories.push(element.category)
@@ -234,8 +235,8 @@ function form_choices() {
             const category2 = document.createElement('option')
             category1.textContent = element.category
             category2.textContent = element.category
-            form_category.append(category1)
-            filter_category.append(category2)
+            formCategory.append(category1)
+            filterCategory.append(category2)
 
         }
 
@@ -243,14 +244,14 @@ function form_choices() {
             expositions.push(element.exposition)
             const exposition = document.createElement('option')
             exposition.textContent = element.exposition
-            form_exposition.append(exposition)
+            formExposition.append(exposition)
         }
 
         if (!waterings.includes(element.watering)) {
             waterings.push(element.watering)
             const watering = document.createElement('option')
             watering.textContent = element.watering
-            form_watering.append(watering)
+            formWatering.append(watering)
         }
 
     });
@@ -261,17 +262,17 @@ function form_choices() {
 
 
 
-ADD_MODIF_FORM.addEventListener('submit', (event) => {
+addModifForm.addEventListener('submit', (event) => {
     event.preventDefault()
     if (validation(event)) {
 
 
-        const form_data = Object.fromEntries(new FormData(event.target))
+        const formData = Object.fromEntries(new FormData(event.target))
         if (event.submitter.value == "add") {
-            add_plants(form_data);
+            add_plants(formData);
             const wizard = document.querySelector('#wizard')
             wizard.classList.toggle('hidden')
-            ADD_MODIF_FORM.reset()
+            addModifForm.reset()
 
 
 
@@ -279,19 +280,19 @@ ADD_MODIF_FORM.addEventListener('submit', (event) => {
 
         }
         if (event.submitter.value == "modif") {
-            const id_to_modify = document.querySelector('#hidden_id').value
-            const plant_index = plants.findIndex((element) => {
-                if (element.id == id_to_modify) {
+            const idToModify = document.querySelector('#hidden_id').value
+            const plantIndex = plants.findIndex((element) => {
+                if (element.id == idToModify) {
                     return element
 
                 }
 
             })
 
-            modif_plant(plant_index, form_data)
+            modif_plant(plantIndex, formData)
             const wizard = document.querySelector('#wizard')
             wizard.classList.toggle('hidden')
-            ADD_MODIF_FORM.reset()
+            addModifForm.reset()
 
 
 
@@ -311,29 +312,29 @@ function validation(event) {
     console.log(inputs);
     
 
-    const CURENT_NAME = inputs[1].value
-    const NAME_REGIX = /^[a-zA-Z]+( [a-zA-Z]+)?$/;
-    const SPAN_MESSAGE_CURENT_NAME = inputs[1].nextElementSibling
-    if (!NAME_REGIX.test(CURENT_NAME)) {
+    const currentName = inputs[1].value
+    const nameRegix = /^[a-zA-Z]+( [a-zA-Z]+)?$/;
+    const spanMessageCurentName = inputs[1].nextElementSibling
+    if (!nameRegix.test(currentName)) {
         
         
         isValid= false
-    SPAN_MESSAGE_CURENT_NAME.classList.remove('hidden')
+    spanMessageCurentName.classList.remove('hidden')
         
     
-    }else SPAN_MESSAGE_CURENT_NAME.classList.add('hidden')
+    }else spanMessageCurentName.classList.add('hidden')
 
-    const SCIENTIFIC_NAME = inputs[2].value
-    const SCIENTIFIC_NAME_REGIX = /^[a-zA-Z]+( [a-zA-Z]+)?$/;
-     const SPAN_MESSAGE_SCIENTIFIC_NAME = inputs[2].nextElementSibling
-    if (!SCIENTIFIC_NAME_REGIX.test(SCIENTIFIC_NAME)) {
+    const scientificName = inputs[2].value
+    const scientificnameRegix = /^[a-zA-Z]+( [a-zA-Z]+)?$/;
+     const SPAN_MESSAGE_scientificName = inputs[2].nextElementSibling
+    if (!scientificnameRegix.test(scientificName)) {
         
         
         isValid= false
-    SPAN_MESSAGE_SCIENTIFIC_NAME.classList.remove('hidden')
+    SPAN_MESSAGE_scientificName.classList.remove('hidden')
         
     
-    }else SPAN_MESSAGE_SCIENTIFIC_NAME.classList.add('hidden')
+    }else SPAN_MESSAGE_scientificName.classList.add('hidden')
 
     const PRICE = inputs[4].value
     const PRICE_REGIX = /^(0\.(0[1-9]|[1-9]\d?)|[1-9]\d*(\.\d{1,2})?)$/
@@ -368,7 +369,7 @@ function validation(event) {
 
 
 
-    if(!NAME_REGIX.test(CURENT_NAME)){
+    if(!nameRegix.test(currentName)){
 
     }
 
@@ -377,12 +378,12 @@ function validation(event) {
 
 
 }
-// function form_validation(form_data){
+// function form_validation(formData){
 
 
 // };
-function add_plants(form_data) {
-    const add_plant = { ...PLANT_TEMPLATE }
+function add_plants(formData) {
+    const add_plant = { ...plantsTemplate }
 
     Object.keys(add_plant).forEach(key => {
 
@@ -392,7 +393,7 @@ function add_plants(form_data) {
 
         } else {
 
-            add_plant[key] = form_data[key]
+            add_plant[key] = formData[key]
         }
 
 
@@ -410,7 +411,7 @@ function add_plants(form_data) {
 // applay modifs to the original aray in the local storage and refreshes the affichage
 function modif_plant(object_index, plant_object) {
 
-    const edited_plant = { ...PLANT_TEMPLATE }
+    const edited_plant = { ...plantsTemplate }
 
     Object.keys(edited_plant).forEach(key => {
 
@@ -457,11 +458,11 @@ function kpi_manager(plants) {
         return e.quantity == 0
     })
 
-    cretique_counter.textContent = critique_stock.length
+    cretiqueCounter.textContent = critique_stock.length
     if (out_of_stock.length) {
-        OUT_OF_STOCK_COUNTER.parentElement.classList.remove('hidden')
+        outOfStockCounter.parentElement.classList.remove('hidden')
     }
-    OUT_OF_STOCK_COUNTER.textContent = out_of_stock.length
+    outOfStockCounter.textContent = out_of_stock.length
 
 
     const stock_reference = plants.filter((e) => {
@@ -528,13 +529,13 @@ function deletePlant(plantID) {
     });
 
 }
-FILTER_INPUT_CATEGORY.addEventListener('change', () => {
-    filter.category = FILTER_INPUT_CATEGORY.value
+filterInputCategory.addEventListener('change', () => {
+    filter.category =filterInputCategory.value
     Filltering_plants(filter, plants)
 
 })
-FILTER_INPUT_SEARCH.addEventListener('input', () => {
-    filter.name = FILTER_INPUT_SEARCH.value
+filterInputSearch.addEventListener('input', () => {
+    filter.name = filterInputSearch.value
 
     Filltering_plants(filter, plants)
 
@@ -555,14 +556,14 @@ function Filltering_plants(filter, plants) {
 
 }
 
-RESET_FILTER.addEventListener('click', () => {
+resetFilter.addEventListener('click', () => {
 
     plants_creation()
 })
 
 
 
-SORTING_INPUT.addEventListener('change', (e) => {
+sortingInput.addEventListener('change', (e) => {
     sortingPlants(e.target.value, plants)
 
 
@@ -649,33 +650,33 @@ function sortingPlants(method, plants) {
 //wether select city detection
 
 
-CITY_HOLDER.addEventListener('change', async (e) => {
-    const object_city = { count: 1 }
+cityHolder.addEventListener('change', async (e) => {
+    const objectCity = { count: 1 }
     if (!e.target.value) {
         const selectedWither = data_loader.CurentMeteoApi()
         witherDisplay(selectedWither)
     } else {
-        object_city.name = e.currentTarget.value
+        objectCity.name = e.currentTarget.value
 
-        const selectedWither = data_loader.geo_api_ByName(object_city)
+        const selectedWither = data_loader.geo_api_ByName(objectCity)
         witherDisplay(await selectedWither)
     }
 
 })
-CITY_HOLDER.dispatchEvent(new Event('change'));
+cityHolder.dispatchEvent(new Event('change'));
 
 
 
 function witherDisplay(wetherData) {
 
 
-    const TEMP_HOLDER = document.querySelector('#temp')
-    const WIND_HOLDER = document.querySelector('#wind')
-    const PRECIPITATION_HOLDER = document.querySelector('#PRECIPITATION')
-    const RAIN_HOLDER = document.querySelector('#rain')
-    TEMP_HOLDER.textContent = `${wetherData.temperature_2m} C°`
-    WIND_HOLDER.textContent = `${wetherData.wind_speed_10m} km/h`
-    PRECIPITATION_HOLDER.textContent = `${wetherData.precipitation} %`
-    RAIN_HOLDER.textContent = `${wetherData.rain} mm`
+    const tempHolder = document.querySelector('#temp')
+    const windHolder = document.querySelector('#wind')
+    const percipitationHolder = document.querySelector('#PRECIPITATION')
+    const rainHolder = document.querySelector('#rain')
+    tempHolder.textContent = `${wetherData.temperature_2m} C°`
+    windHolder.textContent = `${wetherData.wind_speed_10m} km/h`
+    percipitationHolder.textContent = `${wetherData.precipitation} %`
+    rainHolder.textContent = `${wetherData.rain} mm`
 
 }

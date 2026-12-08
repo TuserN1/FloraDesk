@@ -16,10 +16,7 @@ export async function loading_plants() {
 
 
 export async function cityData(){
-    const wither_loader=document.querySelector('#meteo_loader')
-    const wither_DISPLAY=document.querySelector('#meteo_display')
-    wither_DISPLAY.style.display='none'
-    wither_loader.style.display = 'block'
+    
          const data = await axios.get("./data/citys.json")
     const citys = data.data.meteoData
     if (!localStorage.getItem('citys')) {
@@ -46,6 +43,10 @@ export function plants_storage_handeler(plants_change) {
 
 
 export async function geo_api_ByName(object_city){
+    const wither_loader=document.querySelector('#meteo_loader')
+    const wither_DISPLAY=document.querySelector('#meteo_display')
+    wither_DISPLAY.style.display='none'
+    wither_loader.style.display = 'block'
    try{ const url =new URL('https://geocoding-api.open-meteo.com/v1/search?')
     url.search = new URLSearchParams(object_city).toString()
     
@@ -54,17 +55,15 @@ export async function geo_api_ByName(object_city){
     if (geo_data.data.results){
         geo.latitude=geo_data.data.results[0].latitude 
         geo.longitude =geo_data.data.results[0].longitude 
+        wither_DISPLAY.style.display='block'
+        wither_loader.style.display = 'none'
     }
-    const wither_loader=document.querySelector('#meteo_loader')
-      const wither_DISPLAY=document.querySelector('#meteo_display')
-      wither_DISPLAY.style.display='block'
-      wither_loader.style.display = 'none'
       return MeteoApi(geo)
     }catch(error){
         Swal.fire({
             icon: "error",
-            title: `Ooops!..${error.title}`,
-            text: error.message,
+            title: `Ooops!..${error.message}`,
+            text: "we have had trouble loading this data",
             
         });
     }
